@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+            <i class="bi bi-compass-fill me-2 fs-4 text-warning"></i>
+            <span>Island Trails</span>&nbsp;<small class="text-white-50 fs-6">Lanka</small>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <!-- Left nav links -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}"><i class="bi bi-house-door me-1"></i> Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/catalog/search}"><i class="bi bi-search me-1"></i> Tour Packages</a>
+                </li>
+
+                <!-- Customer links -->
+                <li class="nav-item" sec:authorize="hasRole('CUSTOMER')">
+                    <a class="nav-link" th:href="@{/customer/dashboard}"><i class="bi bi-speedometer2 me-1"></i> Dashboard</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('CUSTOMER')">
+                    <a class="nav-link" th:href="@{/customer/bookings}"><i class="bi bi-calendar-check me-1"></i> My Bookings</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('CUSTOMER')">
+                    <a class="nav-link" th:href="@{/customer/trip-requests}"><i class="bi bi-map me-1"></i> Custom Trips</a>
+                </li>
+                <li class="nav-item" sec:authorize="hasRole('CUSTOMER')">
+                    <a class="nav-link" th:href="@{/customer/support/tickets}"><i class="bi bi-headset me-1"></i> Support</a>
+                </li>
+
+                <!-- Tour Ops Manager links -->
+                <li class="nav-item dropdown" sec:authorize="hasRole('TOUR_OPS_MANAGER')">
+                    <a class="nav-link dropdown-toggle text-warning" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-gear-fill me-1"></i> Tour Ops
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" th:href="@{/staff/tour-ops/packages}">Manage Packages</a></li>
+                        <li><a class="dropdown-item" th:href="@{/staff/tour-ops/resources}">Resource Inventory</a></li>
+                        <li><a class="dropdown-item" th:href="@{/staff/tour-ops/calendar}">Availability Calendar</a></li>
+                        <li><a class="dropdown-item" th:href="@{/staff/tour-ops/bookings}">Live Bookings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" th:href="@{/staff/tour-ops/reports/utilization}">Utilization Report</a></li>
+                    </ul>
+                </li>
+
+                <!-- Travel Consultant links -->
+                <li class="nav-item" sec:authorize="hasRole('TRAVEL_CONSULTANT')">
+                    <a class="nav-link text-warning" th:href="@{/staff/consultant/trip-requests}">
+                        <i class="bi bi-clipboard-check me-1"></i> Trip Requests & Quotations
+                    </a>
+                </li>
+
+                <!-- Finance Officer links -->
+                <li class="nav-item dropdown" sec:authorize="hasRole('FINANCE_OFFICER')">
+                    <a class="nav-link dropdown-toggle text-warning" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-cash-stack me-1"></i> Finance
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" th:href="@{/staff/finance/payments}">Payment Transactions</a></li>
+                        <li><a class="dropdown-item" th:href="@{/staff/finance/refunds}">Refund Approvals (100%)</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" th:href="@{/staff/finance/reports}">Reconciliation Report</a></li>
+                    </ul>
+                </li>
+
+                <!-- Support Staff links -->
+                <li class="nav-item" sec:authorize="hasRole('CUSTOMER_RELATIONS_OFFICER')">
+                    <a class="nav-link text-warning" th:href="@{/staff/support/tickets}">
+                        <i class="bi bi-chat-left-dots me-1"></i> Support Queue
+                    </a>
+                </li>
+
+                <!-- IT Systems Officer links -->
+                <li class="nav-item dropdown" sec:authorize="hasRole('IT_SYSTEMS_OFFICER')">
+                    <a class="nav-link dropdown-toggle text-warning" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-shield-lock-fill me-1"></i> IT Administration
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" th:href="@{/admin/dashboard}">Admin Dashboard</a></li>
+                        <li><a class="dropdown-item" th:href="@{/admin/users}">User & Staff Accounts</a></li>
+                        <li><a class="dropdown-item" th:href="@{/admin/audit-log}">Audit Trail</a></li>
+                        <li><a class="dropdown-item" th:href="@{/admin/settings}">Global System Settings</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Right user profile / auth links -->
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item" sec:authorize="isAnonymous()">
+                    <a class="btn btn-outline-light btn-sm me-2" th:href="@{/auth/login}">Log In</a>
+                </li>
+                <li class="nav-item" sec:authorize="isAnonymous()">
+                    <a class="btn btn-warning btn-sm" th:href="@{/auth/register}">Register</a>
+                </li>
+
+                <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle fs-5 me-1 text-warning"></i>
+                        <span sec:authentication="name">User</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li sec:authorize="hasRole('CUSTOMER')">
+                            <a class="dropdown-item" th:href="@{/customer/account}"><i class="bi bi-person me-2"></i> Account Settings</a>
+                        </li>
+                        <li>
+                            <form th:action="@{/auth/logout}" method="post" class="d-inline">
+                                <button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right me-2"></i> Log Out</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

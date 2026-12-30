@@ -1,0 +1,8 @@
+com\islandtrails\common\CostCalculationUtilTest.class
+com\islandtrails\payment\PaymentServiceTest.class
+com\islandtrails\payment\RefundServiceTest.class
+com\islandtrails\booking\BookingServiceTest.class
+com\islandtrails\auth\UserServiceTest.class
+com\islandtrails\tripplanning\QuotationServiceTest.class
+com\islandtrails\resource\ConflictDetectionServiceTest.class
+com\islandtrails\support\TicketRoutingServiceTest.class

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>Simulated Payment Checkout - Island Trails Lanka</title>
+</head>
+<body>
+<div th:fragment="content" class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5 bg-white">
+            <div class="mb-4">
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold mb-2">Step 2: Payment Verification</span>
+                <h3 class="fw-bold">Simulated Payment Gateway</h3>
+                <p class="text-muted small">Complete your payment to verify the transaction and generate your official digital invoice</p>
+            </div>
+
+            <!-- Booking Order Summary -->
+            <div class="p-3 bg-light rounded-3 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-bold text-dark" th:text="${booking.packageName}">Tour Name</span>
+                    <span class="badge bg-secondary" th:text="'Booking #' + ${booking.id}">#1</span>
+                </div>
+                <div class="small text-muted mb-2" th:text="${booking.startDate} + ' to ' + ${booking.endDate} + ' (' + ${booking.numberOfTravelers} + ' travelers)'">Dates</div>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                    <span class="fw-bold">Total Amount Due:</span>
+                    <span class="fs-4 fw-bold text-primary" th:text="'LKR ' + ${#numbers.formatDecimal(booking.totalPrice, 0, 'COMMA', 2, 'POINT')}">LKR 150,000</span>
+                </div>
+            </div>
+
+            <form th:action="@{/customer/booking/{id}/payment(id=${booking.id})}" th:object="${paymentDTO}" method="post">
+                <input type="hidden" th:field="*{bookingId}">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Payment Method</label>
+                    <select th:field="*{method}" class="form-select form-select-lg">
+                        <option th:each="m : ${paymentMethods}" th:value="${m}" th:text="${m}"></option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Card / Account Number</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light"><i class="bi bi-credit-card"></i></span>
+                        <input type="text" th:field="*{cardNumber}" class="form-control form-control-lg" placeholder="4532 0000 1234 5678" required>
+                    </div>
+                    <small class="text-muted">Simulated: Cards ending in '0000' will simulate a gateway decline.</small>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Expiry Date</label>
+                        <input type="text" th:field="*{cardExpiry}" class="form-control" placeholder="MM/YY">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">CVV Security Code</label>
+                        <input type="password" th:field="*{cardCvv}" class="form-control" placeholder="•••" maxlength="4">
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                    <a th:href="@{/customer/booking/{id}(id=${booking.id})}" class="btn btn-outline-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-warning btn-lg fw-bold px-4">
+                        <i class="bi bi-lock-fill me-2"></i> Confirm Payment of LKR <span th:text="${#numbers.formatDecimal(booking.totalPrice, 0, 'COMMA', 2, 'POINT')}">150,000</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

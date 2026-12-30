@@ -1,0 +1,1538 @@
+================================================================================
+ISLAND TRAILS LANKA (PVT) LTD - DATABASE DESIGN (IT 2140)
+EER DIAGRAM RELATIONSHIP SPECIFICATION & CARDINALITY GUIDE
+================================================================================
+DOCUMENT PURPOSE:
+This specification serves as an absolute manual guide for adding 1:1, 1:N, N:1, 
+M:N cardinalities, participation constraints (Total/Partial), and min-max 
+notations (0..1, 1..1, 0..N, 1..N) to the Draw.io EER diagram.
+
+Source Files Verified:
+- Database Schema: C:\Users\basit\Documents\Final\src\main\resources\schema-mssql.sql
+- Project Domain Entities: C:\Users\basit\Documents\Final\src\main\java\com\islandtrails\...\entity\*.java
+
+================================================================================
+RELATIONSHIP SUMMARY TABLE
+================================================================================
+#  | Entity A                 | Relationship        | Entity B             | Card. | A Part. | B Part. | Module
+---+--------------------------+---------------------+----------------------+-------+---------+---------+--------------------------------------------------
+1  | USER (Customer)          | Submits             | TRIP_REQUEST         | 1:N   | Partial | Total   | User & Account <-> Trip Planning
+2  | TRIP_REQUEST             | Generates_Quote     | QUOTATION            | 1:N   | Partial | Total   | Trip Planning & Quotation Management
+3  | USER (Travel Consultant) | Prepares            | QUOTATION            | 1:N   | Partial | Total   | User & Account <-> Trip Planning
+4  | USER (Consultant)        | Handles (Conceptual)| TRIP_REQUEST         | M:N   | Partial | Partial | User & Account <-> Trip Planning [via QUOTATION]
+5  | QUOTATION                | Contains_Line       | QUOTATION_LINE       | 1:N   | Partial | Total   | Trip Planning & Quotation Management (Weak)
+6  | RESOURCE                 | Specifies_Resource  | QUOTATION_LINE       | 1:N   | Partial | Total   | Resource Management <-> Trip Planning
+7  | QUOTATION                | Includes (Concept)  | RESOURCE             | M:N   | Partial | Partial | Trip Planning <-> Resource Mgmt [via QUOTATION_LINE]
+8  | USER (Customer)          | Makes_Booking       | BOOKING              | 1:N   | Partial | Total   | User & Account <-> Booking Management
+9  | PACKAGE                  | Booked_As           | BOOKING              | 1:N   | Partial | Total   | Tour Package <-> Booking Management
+10 | USER (Customer)          | Places (Conceptual) | PACKAGE              | M:N   | Partial | Partial | User & Account <-> Tour Package [via BOOKING]
+11 | PACKAGE                  | Utilizes_Resource   | RESOURCE_ASSIGNMENT  | 1:N   | Partial | Partial | Tour Package <-> Resource Management
+12 | BOOKING                  | Assigned_To_Booking | RESOURCE_ASSIGNMENT  | 1:N   | Partial | Partial | Booking Management <-> Resource Management
+13 | RESOURCE                 | Allocated_To        | RESOURCE_ASSIGNMENT  | 1:N   | Partial | Total   | Booking & Resource Availability Management
+14 | PACKAGE                  | Configs (Concept)   | RESOURCE             | M:N   | Partial | Partial | Tour Package <-> Resource Mgmt [via RESOURCE_ASSIGN]
+15 | BOOKING                  | Reserves (Concept)  | RESOURCE             | M:N   | Partial | Partial | Booking <-> Resource Mgmt [via RESOURCE_ASSIGNMENT]
+16 | BOOKING                  | Paid_By             | PAYMENT              | 1:1   | Partial | Total   | Booking Management <-> Payment Processing
+17 | USER (Customer)          | Processes_Payment   | PAYMENT              | 1:N   | Partial | Total   | User & Account <-> Payment Processing
+18 | BOOKING                  | Generates_Invoice   | INVOICE              | 1:N   | Partial | Total   | Booking Management <-> Payment Processing
+19 | PAYMENT                  | Refunds_Payment     | REFUND               | 1:N   | Partial | Total   | Payment Processing & Invoicing
+20 | USER (Customer)          | Requests_Refund     | REFUND               | 1:N   | Partial | Total   | User & Account <-> Payment Processing
+21 | USER (Finance Officer)   | Decides_Refund      | REFUND               | 1:N   | Partial | Partial | User & Account <-> Payment Processing
+22 | BOOKING                  | Related_Booking     | REFUND               | 1:N   | Partial | Total   | Booking Management <-> Payment Processing
+23 | USER (Customer)          | Writes_Review       | REVIEW               | 1:N   | Partial | Total   | User & Account <-> Customer Communication & Support
+24 | BOOKING                  | Reviews_Booking     | REVIEW               | 1:N   | Partial | Total   | Booking Management <-> Customer Communication & Support
+25 | PACKAGE                  | Reviews_Package     | REVIEW               | 1:N   | Partial | Total   | Tour Package <-> Customer Communication & Support
+26 | USER (Customer)          | Evaluates (Concept) | PACKAGE              | M:N   | Partial | Partial | User & Account <-> Tour Package [via REVIEW]
+27 | USER (Customer)          | Opens_Ticket        | TICKET               | 1:N   | Partial | Total   | User & Account <-> Customer Communication & Support
+28 | USER (Support Staff)     | Assigned_Ticket     | TICKET               | 1:N   | Partial | Partial | User & Account <-> Customer Communication & Support
+29 | TICKET                   | Has_Reply           | TICKET_REPLY         | 1:N   | Partial | Total   | Customer Communication & Support (Weak)
+30 | USER (Replied_By)        | Sends_Reply         | TICKET_REPLY         | 1:N   | Partial | Partial | User & Account <-> Customer Communication & Support
+31 | USER (User_ID)           | Generates_Audit_Log | USER_ACTION          | 1:N   | Partial | Partial | User & Account Management
+32 | USER (Updated_By)        | Configures_System   | SYSTEM_CONFIG        | 1:N   | Partial | Partial | User & Account Management
+33 | USER (Created_By)        | Creates_Package     | PACKAGE              | 1:N   | Partial | Partial | User & Account <-> Tour Package Management
+
+================================================================================
+DETAILED RELATIONSHIP SPECIFICATIONS
+================================================================================
+
+--------------------------------------------------
+RELATIONSHIP #1
+--------------------------------------------------
+Module:
+User & Account Management <-> Trip Planning & Quotation Management
+
+Entity A:
+USER (Customer)
+
+Entity B:
+TRIP_REQUEST
+
+Relationship Name:
+Submits
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `trip_requests.customer_id BIGINT NOT NULL` (FK to `users.id`).
+
+Explanation:
+A customer can submit zero or many trip requests. Every trip request must be submitted by exactly one customer.
+
+--------------------------------------------------
+RELATIONSHIP #2
+--------------------------------------------------
+Module:
+Trip Planning & Quotation Management
+
+Entity A:
+TRIP_REQUEST
+
+Entity B:
+QUOTATION
+
+Relationship Name:
+Generates_Quote
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `quotations.trip_request_id BIGINT NOT NULL` (FK to `trip_requests.id`).
+
+Explanation:
+A trip request may have zero or multiple quotation versions generated for it. Each quotation must be linked to exactly one trip request.
+
+--------------------------------------------------
+RELATIONSHIP #3
+--------------------------------------------------
+Module:
+User & Account Management <-> Trip Planning & Quotation Management
+
+Entity A:
+USER (Travel Consultant)
+
+Entity B:
+QUOTATION
+
+Relationship Name:
+Prepares
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `quotations.consultant_id BIGINT NOT NULL` (FK to `users.id`).
+
+Explanation:
+A travel consultant can prepare zero or many quotations. Every quotation must be prepared by exactly one consultant.
+
+--------------------------------------------------
+RELATIONSHIP #4
+--------------------------------------------------
+Module:
+User & Account Management <-> Trip Planning & Quotation Management
+
+Entity A:
+USER (Travel Consultant)
+
+Entity B:
+TRIP_REQUEST
+
+Relationship Name:
+Handles_Trip_Requests (Conceptual M:N)
+
+Cardinality:
+M:N
+
+EER Notation:
+Entity A side: M
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..M
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+CONCEPTUAL RELATIONSHIP:
+USER (Travel Consultant) M:N TRIP_REQUEST
+
+IMPLEMENTATION:
+USER (1) <--- (N) QUOTATION (1) ---> (1) TRIP_REQUEST
+
+Explanation:
+A travel consultant can handle multiple trip requests by creating quotations, and a trip request can be quoted multiple times or by different consultants. Resolved in the database via the `QUOTATION` table.
+
+--------------------------------------------------
+RELATIONSHIP #5
+--------------------------------------------------
+Module:
+Trip Planning & Quotation Management
+
+Entity A:
+QUOTATION
+
+Entity B:
+QUOTATION_LINE (Weak Entity)
+
+Relationship Name:
+Contains_Line
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+1..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `quotation_lines.quotation_id BIGINT NOT NULL` with `CONSTRAINT fk_quotation FOREIGN KEY ... REFERENCES quotations(id) ON DELETE CASCADE`.
+
+Explanation:
+A quotation contains one or more quotation lines. A quotation line is a weak entity that cannot exist without its parent quotation (existential dependency).
+
+--------------------------------------------------
+RELATIONSHIP #6
+--------------------------------------------------
+Module:
+Booking & Resource Availability Management <-> Trip Planning & Quotation Management
+
+Entity A:
+RESOURCE
+
+Entity B:
+QUOTATION_LINE
+
+Relationship Name:
+Specifies_Resource
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `quotation_lines.resource_id BIGINT NOT NULL` (FK to `resources.id`).
+
+Explanation:
+A resource (vehicle, guide, hotel, activity) can be specified in zero or many quotation lines. Each quotation line item must specify exactly one resource.
+
+--------------------------------------------------
+RELATIONSHIP #7
+--------------------------------------------------
+Module:
+Trip Planning & Quotation Management <-> Booking & Resource Availability Management
+
+Entity A:
+QUOTATION
+
+Entity B:
+RESOURCE
+
+Relationship Name:
+Includes_Resource (Conceptual M:N)
+
+Cardinality:
+M:N
+
+EER Notation:
+Entity A side: M
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..M
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+CONCEPTUAL RELATIONSHIP:
+QUOTATION M:N RESOURCE
+
+IMPLEMENTATION:
+QUOTATION (1) <=== (N) QUOTATION_LINE (1) ---> (1) RESOURCE
+
+Explanation:
+A quotation includes multiple resources, and a resource can be quoted in multiple quotations. Resolved in the schema via `QUOTATION_LINE`.
+
+--------------------------------------------------
+RELATIONSHIP #8
+--------------------------------------------------
+Module:
+User & Account Management <-> Booking & Resource Availability Management
+
+Entity A:
+USER (Customer)
+
+Entity B:
+BOOKING
+
+Relationship Name:
+Makes_Booking
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `bookings.customer_id BIGINT NOT NULL` (FK to `users.id`).
+
+Explanation:
+A customer can place zero or many bookings. Every booking record must belong to exactly one customer.
+
+--------------------------------------------------
+RELATIONSHIP #9
+--------------------------------------------------
+Module:
+Tour & Package Management <-> Booking & Resource Availability Management
+
+Entity A:
+PACKAGE
+
+Entity B:
+BOOKING
+
+Relationship Name:
+Booked_As
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `bookings.package_id BIGINT NOT NULL` (FK to `packages.id`).
+
+Explanation:
+A tour package can be booked zero or many times. Every booking must reference exactly one tour package.
+
+--------------------------------------------------
+RELATIONSHIP #10
+--------------------------------------------------
+Module:
+User & Account Management <-> Tour & Package Management
+
+Entity A:
+USER (Customer)
+
+Entity B:
+PACKAGE
+
+Relationship Name:
+Places_Booking (Conceptual M:N)
+
+Cardinality:
+M:N
+
+EER Notation:
+Entity A side: M
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..M
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+CONCEPTUAL RELATIONSHIP:
+USER (Customer) M:N PACKAGE
+
+IMPLEMENTATION:
+USER (1) <--- (N) BOOKING (1) ---> (1) PACKAGE
+
+Explanation:
+Customers book tour packages over time. Multiple customers can book the same package, and one customer can book multiple packages. Resolved via the `BOOKING` table.
+
+--------------------------------------------------
+RELATIONSHIP #11
+--------------------------------------------------
+Module:
+Tour & Package Management <-> Booking & Resource Availability Management
+
+Entity A:
+PACKAGE
+
+Entity B:
+RESOURCE_ASSIGNMENT
+
+Relationship Name:
+Utilizes_Resource
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..1
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+SQL Constraint: `resource_assignments.package_id BIGINT NULL` (FK to `packages.id`).
+
+Explanation:
+A tour package can have zero or many pre-configured resource assignments. A resource assignment can optionally link to a package or a booking.
+
+--------------------------------------------------
+RELATIONSHIP #12
+--------------------------------------------------
+Module:
+Booking & Resource Availability Management
+
+Entity A:
+BOOKING
+
+Entity B:
+RESOURCE_ASSIGNMENT
+
+Relationship Name:
+Assigned_To_Booking
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..1
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+SQL Constraint: `resource_assignments.booking_id BIGINT NULL` (FK to `bookings.id`).
+
+Explanation:
+A confirmed booking can have zero or many allocated resource assignments. A resource assignment may optionally link to a booking or package.
+
+--------------------------------------------------
+RELATIONSHIP #13
+--------------------------------------------------
+Module:
+Booking & Resource Availability Management
+
+Entity A:
+RESOURCE
+
+Entity B:
+RESOURCE_ASSIGNMENT
+
+Relationship Name:
+Allocated_To
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `resource_assignments.resource_id BIGINT NOT NULL` (FK to `resources.id`).
+
+Explanation:
+A resource can have zero or many assignment records over time. Every assignment record must reference exactly one resource.
+
+--------------------------------------------------
+RELATIONSHIP #14
+--------------------------------------------------
+Module:
+Tour & Package Management <-> Booking & Resource Availability Management
+
+Entity A:
+PACKAGE
+
+Entity B:
+RESOURCE
+
+Relationship Name:
+Configured_With_Resource (Conceptual M:N)
+
+Cardinality:
+M:N
+
+EER Notation:
+Entity A side: M
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..M
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+CONCEPTUAL RELATIONSHIP:
+PACKAGE M:N RESOURCE
+
+IMPLEMENTATION:
+PACKAGE (1) <--- (N) RESOURCE_ASSIGNMENT (1) ---> (1) RESOURCE
+
+Explanation:
+A tour package utilizes multiple resources (vehicles, guides, hotels), and a resource can be configured for multiple tour packages. Resolved via `RESOURCE_ASSIGNMENT`.
+
+--------------------------------------------------
+RELATIONSHIP #15
+--------------------------------------------------
+Module:
+Booking & Resource Availability Management
+
+Entity A:
+BOOKING
+
+Entity B:
+RESOURCE
+
+Relationship Name:
+Reserves_Resource (Conceptual M:N)
+
+Cardinality:
+M:N
+
+EER Notation:
+Entity A side: M
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..M
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+CONCEPTUAL RELATIONSHIP:
+BOOKING M:N RESOURCE
+
+IMPLEMENTATION:
+BOOKING (1) <--- (N) RESOURCE_ASSIGNMENT (1) ---> (1) RESOURCE
+
+Explanation:
+A booking reserves multiple resources, and a resource is reserved across multiple bookings on different dates. Resolved via `RESOURCE_ASSIGNMENT`.
+
+--------------------------------------------------
+RELATIONSHIP #16
+--------------------------------------------------
+Module:
+Booking & Resource Availability Management <-> Payment Processing & Invoicing
+
+Entity A:
+BOOKING
+
+Entity B:
+PAYMENT
+
+Relationship Name:
+Paid_By
+
+Cardinality:
+1:1
+
+EER Notation:
+Entity A side: 1
+Entity B side: 1
+
+Entity A side:
+0..1
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `payments.booking_id BIGINT NOT NULL UNIQUE` (FK to `bookings.id` with `UNIQUE` constraint).
+
+Explanation:
+A booking has at most one payment record, and every payment record MUST belong to exactly one unique booking (1:1 mandatory relationship on Payment side).
+
+--------------------------------------------------
+RELATIONSHIP #17
+--------------------------------------------------
+Module:
+User & Account Management <-> Payment Processing & Invoicing
+
+Entity A:
+USER (Customer)
+
+Entity B:
+PAYMENT
+
+Relationship Name:
+Processes_Payment
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `payments.customer_id BIGINT NOT NULL` (FK to `users.id`).
+
+Explanation:
+A customer can make zero or many payments over time. Every payment record must reference exactly one paying customer.
+
+--------------------------------------------------
+RELATIONSHIP #18
+--------------------------------------------------
+Module:
+Booking & Resource Availability Management <-> Payment Processing & Invoicing
+
+Entity A:
+BOOKING
+
+Entity B:
+INVOICE
+
+Relationship Name:
+Generates_Invoice
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `invoices.booking_id BIGINT NOT NULL` (FK to `bookings.id`).
+
+Explanation:
+A booking can have an invoice generated for it. Every invoice record must reference exactly one booking.
+
+--------------------------------------------------
+RELATIONSHIP #19
+--------------------------------------------------
+Module:
+Payment Processing & Invoicing
+
+Entity A:
+PAYMENT
+
+Entity B:
+REFUND
+
+Relationship Name:
+Refunds_Payment
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `refunds.payment_id BIGINT NOT NULL` (FK to `payments.id`).
+
+Explanation:
+A payment can have zero or more refund requests associated with it. Every refund request must reference an existing payment.
+
+--------------------------------------------------
+RELATIONSHIP #20
+--------------------------------------------------
+Module:
+User & Account Management <-> Payment Processing & Invoicing
+
+Entity A:
+USER (Customer)
+
+Entity B:
+REFUND
+
+Relationship Name:
+Requests_Refund
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `refunds.customer_id BIGINT NOT NULL` (FK to `users.id`).
+
+Explanation:
+A customer can submit zero or many refund requests. Every refund request must belong to a customer.
+
+--------------------------------------------------
+RELATIONSHIP #21
+--------------------------------------------------
+Module:
+User & Account Management <-> Payment Processing & Invoicing
+
+Entity A:
+USER (Finance Officer / Decided_By)
+
+Entity B:
+REFUND
+
+Relationship Name:
+Decides_Refund
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..1
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+SQL Constraint: `refunds.decided_by BIGINT NULL` (FK to `users.id`).
+
+Explanation:
+A finance officer can approve/reject zero or many refund requests. A refund request starts as NULL until a finance staff member acts upon it.
+
+--------------------------------------------------
+RELATIONSHIP #22
+--------------------------------------------------
+Module:
+Booking & Resource Availability Management <-> Payment Processing & Invoicing
+
+Entity A:
+BOOKING
+
+Entity B:
+REFUND
+
+Relationship Name:
+Related_Booking
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `refunds.booking_id BIGINT NOT NULL` (FK to `bookings.id`).
+
+Explanation:
+A booking can have zero or many refund requests. Every refund record must be linked to its booking.
+
+--------------------------------------------------
+RELATIONSHIP #23
+--------------------------------------------------
+Module:
+User & Account Management <-> Customer Communication & Support
+
+Entity A:
+USER (Customer)
+
+Entity B:
+REVIEW
+
+Relationship Name:
+Writes_Review
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `reviews.customer_id BIGINT NOT NULL` (FK to `users.id`).
+
+Explanation:
+A customer can write zero or many reviews. Every review must be written by a customer.
+
+--------------------------------------------------
+RELATIONSHIP #24
+--------------------------------------------------
+Module:
+Booking & Resource Availability Management <-> Customer Communication & Support
+
+Entity A:
+BOOKING
+
+Entity B:
+REVIEW
+
+Relationship Name:
+Reviews_Booking
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `reviews.booking_id BIGINT NOT NULL` (FK to `bookings.id`).
+
+Explanation:
+A booking can be reviewed zero or once. Every review must reference the booking experienced.
+
+--------------------------------------------------
+RELATIONSHIP #25
+--------------------------------------------------
+Module:
+Tour & Package Management <-> Customer Communication & Support
+
+Entity A:
+PACKAGE
+
+Entity B:
+REVIEW
+
+Relationship Name:
+Reviews_Package
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `reviews.package_id BIGINT NOT NULL` (FK to `packages.id`).
+
+Explanation:
+A tour package can accumulate zero or many customer reviews. Every review must reference a tour package.
+
+--------------------------------------------------
+RELATIONSHIP #26
+--------------------------------------------------
+Module:
+User & Account Management <-> Tour & Package Management
+
+Entity A:
+USER (Customer)
+
+Entity B:
+PACKAGE
+
+Relationship Name:
+Evaluates_Package (Conceptual M:N)
+
+Cardinality:
+M:N
+
+EER Notation:
+Entity A side: M
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..M
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+CONCEPTUAL RELATIONSHIP:
+USER (Customer) M:N PACKAGE
+
+IMPLEMENTATION:
+USER (1) <--- (N) REVIEW (1) ---> (1) PACKAGE
+
+Explanation:
+Customers evaluate tour packages by writing reviews. Resolved in the schema via the `REVIEW` associative table.
+
+--------------------------------------------------
+RELATIONSHIP #27
+--------------------------------------------------
+Module:
+User & Account Management <-> Customer Communication & Support
+
+Entity A:
+USER (Customer)
+
+Entity B:
+TICKET
+
+Relationship Name:
+Opens_Ticket
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `tickets.customer_id BIGINT NOT NULL` (FK to `users.id`).
+
+Explanation:
+A customer can open zero or many support tickets. Every ticket must be opened by a customer.
+
+--------------------------------------------------
+RELATIONSHIP #28
+--------------------------------------------------
+Module:
+User & Account Management <-> Customer Communication & Support
+
+Entity A:
+USER (Support Staff)
+
+Entity B:
+TICKET
+
+Relationship Name:
+Assigned_Ticket
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..1
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+SQL Constraint: `tickets.assigned_to BIGINT NULL` (FK to `users.id`).
+
+Explanation:
+A support staff member can be assigned zero or many tickets. A ticket can initially be unassigned (NULL).
+
+--------------------------------------------------
+RELATIONSHIP #29
+--------------------------------------------------
+Module:
+Customer Communication & Support
+
+Entity A:
+TICKET
+
+Entity B:
+TICKET_REPLY (Weak Entity)
+
+Relationship Name:
+Has_Reply
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+1..1
+
+Participation:
+Entity A: Partial
+Entity B: Total
+
+Evidence:
+SQL Constraint: `ticket_replies.ticket_id BIGINT NOT NULL` (FK to `tickets.id`).
+
+Explanation:
+A ticket can have zero or many replies. A ticket reply is a weak entity that cannot exist without its parent ticket.
+
+--------------------------------------------------
+RELATIONSHIP #30
+--------------------------------------------------
+Module:
+User & Account Management <-> Customer Communication & Support
+
+Entity A:
+USER (Replied_By)
+
+Entity B:
+TICKET_REPLY
+
+Relationship Name:
+Sends_Reply
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..1
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+SQL Constraint: `ticket_replies.replied_by BIGINT NULL` (FK to `users.id`).
+
+Explanation:
+A user (staff or customer) can send zero or many replies. System automated replies may leave `replied_by` NULL.
+
+--------------------------------------------------
+RELATIONSHIP #31
+--------------------------------------------------
+Module:
+User & Account Management
+
+Entity A:
+USER
+
+Entity B:
+USER_ACTION
+
+Relationship Name:
+Generates_Audit_Log
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..1
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+SQL Constraint: `user_actions.user_id BIGINT NULL` (FK to `users.id`).
+
+Explanation:
+A user generates audit log actions. Anonymous/unauthenticated system actions leave `user_id` NULL.
+
+--------------------------------------------------
+RELATIONSHIP #32
+--------------------------------------------------
+Module:
+User & Account Management
+
+Entity A:
+USER (Updated_By)
+
+Entity B:
+SYSTEM_CONFIG
+
+Relationship Name:
+Configures_System
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..1
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+SQL Constraint: `system_configs.updated_by BIGINT NULL` (FK to `users.id`).
+
+Explanation:
+An IT administrator updates system configuration entries.
+
+--------------------------------------------------
+RELATIONSHIP #33
+--------------------------------------------------
+Module:
+User & Account Management <-> Tour & Package Management
+
+Entity A:
+USER (Created_By)
+
+Entity B:
+PACKAGE
+
+Relationship Name:
+Creates_Package
+
+Cardinality:
+1:N
+
+EER Notation:
+Entity A side: 1
+Entity B side: N
+
+Entity A side:
+0..N
+
+Entity B side:
+0..1
+
+Participation:
+Entity A: Partial
+Entity B: Partial
+
+Evidence:
+SQL Constraint: `packages.created_by BIGINT NULL` (FK to `users.id`).
+
+Explanation:
+A staff member creates tour packages in draft or published status.
+
+================================================================================
+M:N RELATIONSHIPS
+================================================================================
+
+M:N #1
+Entity A: USER (Customer)
+Entity B: PACKAGE
+Relationship: Places_Booking
+Associative Entity: BOOKING
+Entity A cardinality: M
+Entity B cardinality: N
+Explanation: A customer can book many tour packages over time, and a tour package is booked by many customers.
+
+M:N #2
+Entity A: PACKAGE
+Entity B: RESOURCE
+Relationship: Configured_With_Resource
+Associative Entity: RESOURCE_ASSIGNMENT
+Entity A cardinality: M
+Entity B cardinality: N
+Explanation: A tour package utilizes multiple resources (vehicles, guides, hotel rooms, activities), and a resource is assigned to multiple packages.
+
+M:N #3
+Entity A: BOOKING
+Entity B: RESOURCE
+Relationship: Reserves_Resource
+Associative Entity: RESOURCE_ASSIGNMENT
+Entity A cardinality: M
+Entity B cardinality: N
+Explanation: A booking reserves multiple resources for a trip, and a resource is reserved across multiple customer bookings on different dates.
+
+M:N #4
+Entity A: QUOTATION
+Entity B: RESOURCE
+Relationship: Includes_Resource
+Associative Entity: QUOTATION_LINE (Weak Entity)
+Entity A cardinality: M
+Entity B cardinality: N
+Explanation: A quotation lists multiple requested resources, and a resource item is included across multiple quotations.
+
+M:N #5
+Entity A: USER (Customer)
+Entity B: PACKAGE
+Relationship: Evaluates_Package
+Associative Entity: REVIEW
+Entity A cardinality: M
+Entity B cardinality: N
+Explanation: Customers post reviews for multiple tour packages, and a tour package receives reviews from multiple customers.
+
+M:N #6
+Entity A: USER (Travel Consultant)
+Entity B: TRIP_REQUEST
+Relationship: Handles_Trip_Requests
+Associative Entity: QUOTATION
+Entity A cardinality: M
+Entity B cardinality: N
+Explanation: A consultant prepares quotes for multiple trip requests, and a trip request can have multiple quotes prepared over time.
+
+================================================================================
+1:N RELATIONSHIPS
+================================================================================
+
+Entity A (1) ----- Submits ---------> Entity B (N)
+USER (Customer) ----- (1:N) ---------> TRIP_REQUEST
+
+Entity A (1) ----- Generates_Quote --> Entity B (N)
+TRIP_REQUEST -------- (1:N) ---------> QUOTATION
+
+Entity A (1) ----- Prepares ---------> Entity B (N)
+USER (Consultant) --- (1:N) ---------> QUOTATION
+
+Entity A (1) ----- Contains_Line ----> Entity B (N)
+QUOTATION ----------- (1:N) ---------> QUOTATION_LINE
+
+Entity A (1) ----- Specifies_Resource > Entity B (N)
+RESOURCE ------------ (1:N) ---------> QUOTATION_LINE
+
+Entity A (1) ----- Makes_Booking ----> Entity B (N)
+USER (Customer) ----- (1:N) ---------> BOOKING
+
+Entity A (1) ----- Booked_As --------> Entity B (N)
+PACKAGE ------------- (1:N) ---------> BOOKING
+
+Entity A (1) ----- Utilizes_Resource > Entity B (N)
+PACKAGE ------------- (1:N) ---------> RESOURCE_ASSIGNMENT
+
+Entity A (1) ----- Assigned_To_Booking > Entity B (N)
+BOOKING ------------- (1:N) ---------> RESOURCE_ASSIGNMENT
+
+Entity A (1) ----- Allocated_To -----> Entity B (N)
+RESOURCE ------------ (1:N) ---------> RESOURCE_ASSIGNMENT
+
+Entity A (1) ----- Processes_Payment > Entity B (N)
+USER (Customer) ----- (1:N) ---------> PAYMENT
+
+Entity A (1) ----- Generates_Invoice > Entity B (N)
+BOOKING ------------- (1:N) ---------> INVOICE
+
+Entity A (1) ----- Refunds_Payment --> Entity B (N)
+PAYMENT ------------- (1:N) ---------> REFUND
+
+Entity A (1) ----- Requests_Refund --> Entity B (N)
+USER (Customer) ----- (1:N) ---------> REFUND
+
+Entity A (1) ----- Decides_Refund ---> Entity B (N)
+USER (Finance Officer) (1:N) --------> REFUND
+
+Entity A (1) ----- Related_Booking --> Entity B (N)
+BOOKING ------------- (1:N) ---------> REFUND
+
+Entity A (1) ----- Writes_Review ----> Entity B (N)
+USER (Customer) ----- (1:N) ---------> REVIEW
+
+Entity A (1) ----- Reviews_Booking --> Entity B (N)
+BOOKING ------------- (1:N) ---------> REVIEW
+
+Entity A (1) ----- Reviews_Package --> Entity B (N)
+PACKAGE ------------- (1:N) ---------> REVIEW
+
+Entity A (1) ----- Opens_Ticket -----> Entity B (N)
+USER (Customer) ----- (1:N) ---------> TICKET
+
+Entity A (1) ----- Assigned_Ticket --> Entity B (N)
+USER (Support Staff)  (1:N) ---------> TICKET
+
+Entity A (1) ----- Has_Reply --------> Entity B (N)
+TICKET -------------- (1:N) ---------> TICKET_REPLY
+
+Entity A (1) ----- Sends_Reply ------> Entity B (N)
+USER (Replied_By) --- (1:N) ---------> TICKET_REPLY
+
+Entity A (1) ----- Generates_Audit --> Entity B (N)
+USER ---------------- (1:N) ---------> USER_ACTION
+
+Entity A (1) ----- Configures -------> Entity B (N)
+USER (Admin) -------- (1:N) ---------> SYSTEM_CONFIG
+
+Entity A (1) ----- Creates_Package --> Entity B (N)
+USER (Staff) -------- (1:N) ---------> PACKAGE
+
+================================================================================
+1:1 RELATIONSHIPS
+================================================================================
+
+1:1 RELATIONSHIP #1
+Entity A: BOOKING
+Entity B: PAYMENT
+Relationship Name: Paid_By
+Cardinality: 1:1
+EER Notation:
+Entity A side: 1
+Entity B side: 1
+Entity A min-max: 0..1
+Entity B min-max: 1..1
+Participation:
+Entity A (BOOKING): Partial (A booking is initially created in PENDING_PAYMENT state before payment)
+Entity B (PAYMENT): Total (Every payment MUST be associated with exactly one unique booking)
+Evidence: SQL DDL `payments.booking_id BIGINT NOT NULL UNIQUE` (Strict 1:1 enforcement via UNIQUE constraint).
+
+================================================================================
+RECURSIVE RELATIONSHIPS
+================================================================================
+
+None identified from the project/schema.
+
+================================================================================
+ISA RELATIONSHIPS (SPECIALIZATION / GENERALIZATION)
+================================================================================
+
+ISA RELATIONSHIP #1
+Superclass: RESOURCE
+Subclasses: VEHICLE, GUIDE, HOTEL_ROOM, ACTIVITY
+Constraint: Disjoint (d), Total Specialization (t) [Double Line]
+Total / Partial: Total (Every resource in the database MUST have a valid `resource_type VARCHAR(30) NOT NULL`)
+Disjoint / Overlapping: Disjoint (A resource instance belongs to exactly one category: VEHICLE, GUIDE, HOTEL_ROOM, or ACTIVITY)
+Evidence:
+- SQL Table `resources` contains discriminator column `resource_type VARCHAR(30) NOT NULL`.
+- Java Entity `Resource.java` contains `@Enumerated(EnumType.STRING) private ResourceType resourceType;`
+- Specialized attribute columns in `resources` table:
+  * VEHICLE: `plate_number`, `seat_capacity`, `vehicle_model`
+  * GUIDE: `languages`, `certification`, `contact_number`
+  * HOTEL_ROOM: `hotel_name`, `room_number`, `bed_capacity`
+  * ACTIVITY: `name`, `unit_cost`
+
+================================================================================
+N-ARY RELATIONSHIPS
+================================================================================
+
+None identified from the project/schema.
+
+================================================================================
+AGGREGATION
+================================================================================
+
+Aggregation #1:
+Relationship: Contains_Line (QUOTATION <-> QUOTATION_LINE)
+Participating entities: QUOTATION, QUOTATION_LINE, RESOURCE
+Higher-level relationship: Includes_Resource (QUOTATION M:N RESOURCE)
+Explanation:
+`QUOTATION` aggregates multiple `QUOTATION_LINE` items, each specifying a `RESOURCE`. The higher-level relationship allows treating the entire Quotation-Line cluster as a unit when converting to a `BOOKING`.
+
+================================================================================
+END OF EER RELATIONSHIP SPECIFICATION
+================================================================================

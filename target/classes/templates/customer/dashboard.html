@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>Customer Dashboard - Island Trails Lanka</title>
+</head>
+<body>
+<div th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Welcome back, <span th:text="${user.name}">Basith</span>!</h2>
+            <p class="text-muted small">Manage your Sri Lankan adventures, custom itineraries, and bookings</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a th:href="@{/catalog/search}" class="btn btn-primary fw-bold"><i class="bi bi-search me-1"></i> Browse Tours</a>
+            <a th:href="@{/customer/trip-request/new}" class="btn btn-warning fw-bold"><i class="bi bi-plus-circle me-1"></i> New Custom Trip</a>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card p-3 bg-white stat-card">
+                <div class="text-muted small fw-bold">Active Bookings</div>
+                <div class="fs-3 fw-bold text-dark mt-1" th:text="${#lists.size(bookings)}">1</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 bg-white stat-card-warning">
+                <div class="text-muted small fw-bold">Custom Trip Requests</div>
+                <div class="fs-3 fw-bold text-dark mt-1" th:text="${#lists.size(tripRequests)}">1</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 bg-white stat-card">
+                <div class="text-muted small fw-bold">Verified Payments</div>
+                <div class="fs-3 fw-bold text-dark mt-1" th:text="${#lists.size(payments)}">1</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3 bg-white stat-card-warning">
+                <div class="text-muted small fw-bold">Support Tickets</div>
+                <div class="fs-3 fw-bold text-dark mt-1" th:text="${#lists.size(tickets)}">1</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookings Table -->
+    <div class="card shadow-sm border-0 rounded-4 p-4 bg-white mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0"><i class="bi bi-calendar2-check text-primary me-2"></i> Recent Bookings</h5>
+            <a th:href="@{/customer/bookings}" class="btn btn-outline-primary btn-sm">View All &rarr;</a>
+        </div>
+
+        <div class="table-responsive" th:if="${not #lists.isEmpty(bookings)}">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Booking #</th>
+                        <th>Package</th>
+                        <th>Dates</th>
+                        <th>Travelers</th>
+                        <th>Total Cost</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="b : ${bookings}">
+                        <td class="fw-bold" th:text="'#' + ${b.id}">#1</td>
+                        <td th:text="${b.packageName}">Package Name</td>
+                        <td th:text="${b.startDate} + ' to ' + ${b.endDate}">Dates</td>
+                        <td th:text="${b.numberOfTravelers}">2</td>
+                        <td class="fw-bold text-primary" th:text="'LKR ' + ${#numbers.formatDecimal(b.totalPrice, 0, 'COMMA', 2, 'POINT')}">LKR 150,000</td>
+                        <td>
+                            <span class="badge" th:classappend="${b.status.name() == 'CONFIRMED' ? 'bg-success' : (b.status.name() == 'PENDING_PAYMENT' ? 'bg-warning text-dark' : 'bg-secondary')}" th:text="${b.status}">CONFIRMED</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/customer/booking/{id}(id=${b.id})}" class="btn btn-outline-dark btn-sm">Details</a>
+                            <a th:if="${b.status.name() == 'PENDING_PAYMENT'}" th:href="@{/customer/booking/{id}/payment(id=${b.id})}" class="btn btn-warning btn-sm fw-bold">Pay Now</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:if="${#lists.isEmpty(bookings)}" class="text-center py-4 text-muted">
+            <p>You have no bookings yet. Explore our packages and start your adventure!</p>
+            <a th:href="@{/catalog/search}" class="btn btn-primary btn-sm">Explore Tours</a>
+        </div>
+    </div>
+
+    <!-- Custom Trip Requests Table -->
+    <div class="card shadow-sm border-0 rounded-4 p-4 bg-white mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0"><i class="bi bi-map text-warning me-2"></i> Custom Trip Requests</h5>
+            <a th:href="@{/customer/trip-requests}" class="btn btn-outline-warning btn-sm">View All &rarr;</a>
+        </div>
+
+        <div class="table-responsive" th:if="${not #lists.isEmpty(tripRequests)}">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Request #</th>
+                        <th>Dates</th>
+                        <th>Budget</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="tr : ${tripRequests}">
+                        <td class="fw-bold" th:text="'#' + ${tr.id}">#1</td>
+                        <td th:text="${tr.startDate} + ' to ' + ${tr.endDate}">Dates</td>
+                        <td th:text="'LKR ' + ${#numbers.formatDecimal(tr.budget, 0, 'COMMA', 2, 'POINT')}">LKR 250,000</td>
+                        <td>
+                            <span class="badge" th:classappend="${tr.status.name() == 'QUOTED' ? 'bg-info text-dark' : (tr.status.name() == 'ACCEPTED' ? 'bg-success' : 'bg-secondary')}" th:text="${tr.status}">SUBMITTED</span>
+                        </td>
+                        <td th:text="${#temporals.format(tr.createdAt, 'yyyy-MM-dd HH:mm')}">Date</td>
+                        <td>
+                            <a th:href="@{/customer/trip-requests}" class="btn btn-outline-dark btn-sm">View</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:if="${#lists.isEmpty(tripRequests)}" class="text-center py-4 text-muted">
+            <p>No custom trip inquiries submitted yet.</p>
+            <a th:href="@{/customer/trip-request/new}" class="btn btn-warning btn-sm fw-bold">Create Custom Request</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

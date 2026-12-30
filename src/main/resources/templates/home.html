@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>Island Trails Lanka - Discover Paradise</title>
+</head>
+<body>
+<div th:fragment="content">
+
+    <!-- Hero Banner -->
+    <div class="hero-banner text-center text-md-start p-5 mb-5 rounded-4 position-relative overflow-hidden">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold mb-3">
+                    <i class="bi bi-stars me-1"></i> Sri Lanka's Premier Travel Platform
+                </span>
+                <h1 class="display-4 fw-bold mb-3 text-white">Experience the Magic of Sri Lanka</h1>
+                <p class="lead text-white-50 mb-4">
+                    Explore ancient UNESCO kingdoms, misty hill trails, thrilling wildlife safaris, and golden sandy coastlines with our curated tour packages and custom itineraries.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a th:href="@{/catalog/search}" class="btn btn-warning btn-lg px-4 fw-bold">
+                        <i class="bi bi-search me-2"></i> Explore Tours
+                    </a>
+                    <a th:href="@{/customer/trip-request/new}" class="btn btn-outline-light btn-lg px-4">
+                        <i class="bi bi-pencil-square me-2"></i> Plan Custom Trip
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center d-none d-lg-block">
+                <i class="bi bi-globe-asia-australia display-1 text-warning opacity-75"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Search Widget -->
+    <div class="card shadow-sm p-4 mb-5 bg-white border-0 rounded-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-funnel text-primary me-2"></i> Find Your Perfect Adventure</h5>
+        <form th:action="@{/catalog/search}" method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label text-muted small fw-bold">Destination / Keyword</label>
+                <input type="text" name="keyword" class="form-control form-control-lg" placeholder="e.g. Sigiriya, Ella, Safari...">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label text-muted small fw-bold">Max Budget (LKR)</label>
+                <input type="number" name="maxPrice" class="form-control form-control-lg" placeholder="e.g. 100000">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label text-muted small fw-bold">Max Duration (Days)</label>
+                <input type="number" name="maxDuration" class="form-control form-control-lg" placeholder="e.g. 5">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold">Search</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Featured Tour Packages -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Featured Tour Packages</h3>
+            <p class="text-muted small">Handcrafted by local travel specialists</p>
+        </div>
+        <a th:href="@{/catalog/search}" class="btn btn-outline-primary btn-sm">View All Packages &rarr;</a>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6 col-lg-4" th:each="pkg : ${featuredPackages}">
+            <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden d-flex flex-column">
+                <div class="bg-light text-center py-5 position-relative" style="background: linear-gradient(135deg, #0f766e22, #d9770622);">
+                    <i class="bi bi-image text-muted display-4"></i>
+                    <span class="badge bg-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill">
+                        <i class="bi bi-clock me-1"></i> <span th:text="${pkg.durationDays}">4</span> Days
+                    </span>
+                </div>
+                <div class="card-body d-flex flex-column p-4">
+                    <span class="text-warning small fw-bold text-uppercase mb-1" th:text="${pkg.destination}">Sigiriya, Dambulla</span>
+                    <h5 class="card-title fw-bold mb-2" th:text="${pkg.name}">Tour Name</h5>
+                    <p class="card-text text-muted small flex-grow-1" th:text="${#strings.abbreviate(pkg.description, 120)}">Tour description snippet...</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                        <div>
+                            <span class="text-muted small d-block">Starting from</span>
+                            <span class="fs-5 fw-bold text-primary" th:text="'LKR ' + ${#numbers.formatDecimal(pkg.basePrice, 0, 'COMMA', 2, 'POINT')}">LKR 75,000</span>
+                        </div>
+                        <a th:href="@{/catalog/package/{id}(id=${pkg.id})}" class="btn btn-warning btn-sm px-3 fw-bold">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

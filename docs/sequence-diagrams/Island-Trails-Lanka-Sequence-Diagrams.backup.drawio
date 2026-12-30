@@ -1,0 +1,1848 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" version="26.0.0" pages="6">
+  <diagram id="diagram01" name="01 - Tour &amp; Package Management">
+    <mxGraphModel dx="2200" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Frame -->
+        <mxCell id="frame01" value="sd UC#2 — Add / Update Tour Package" style="shape=mxgraph.sysml.package;labelX=10;labelY=18;align=left;spacingLeft=10;fontSize=14;fontStyle=1;whiteSpace=wrap;html=1;overflow=hidden;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1600" height="1120" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ACTORS ===== -->
+        <!-- Tour Operations Manager -->
+        <mxCell id="actor_tom" value="Tour Operations&#xa;Manager / Admin" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="60" width="30" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- General Manager -->
+        <mxCell id="actor_gm" value="General Manager" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1470" y="60" width="30" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ===== PARTICIPANTS ===== -->
+        <!-- PackageForm (Boundary) -->
+        <mxCell id="p1_box" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;packageForm :&lt;br&gt;package-form.html&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="210" y="65" width="140" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- PackageController (Control) -->
+        <mxCell id="p2_box" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: PackageController&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="410" y="65" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- PackageService -->
+        <mxCell id="p3_box" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: PackageService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="620" y="65" width="140" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ConflictDetectionService -->
+        <mxCell id="p4_box" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: ConflictDetection&#xa;Service&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="820" y="65" width="140" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Package (Entity) -->
+        <mxCell id="p5_box" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: Package&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="65" width="120" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- PackageRepository -->
+        <mxCell id="p6_box" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: PackageRepository&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="65" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ===== LIFELINES ===== -->
+        <mxCell id="ll_tom" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;newEdgeStyle={&quot;curved&quot;:0,&quot;rounded&quot;:0};dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="94" y="130" width="1" height="990" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_p1" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="280" y="120" width="1" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_p2" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="485" y="120" width="1" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_p3" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="690" y="120" width="1" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_p4" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="890" y="120" width="1" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_p5" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="120" width="1" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_p6" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1275" y="120" width="1" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="ll_gm" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1485" y="130" width="1" height="990" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ACTIVATION BARS ===== -->
+        <mxCell id="ab_tom1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="89" y="160" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ab_p1_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="275" y="160" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ab_tom2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="89" y="240" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ab_p1_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="275" y="240" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ab_p2_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="480" y="300" width="10" height="550" as="geometry" />
+        </mxCell>
+        <mxCell id="ab_p3_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="685" y="380" width="10" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="ab_p4_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="885" y="430" width="10" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ab_p5_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1075" y="570" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ab_p6_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="630" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ab_p1_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="275" y="870" width="10" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ab_gm1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="930" width="10" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ab_p6_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="980" width="10" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ===== MESSAGES ===== -->
+        <!-- 1. TOM opens package form -->
+        <mxCell id="m1" value="1: navigates to /staff/tour-ops/package/new" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1" source="ab_tom1" target="ab_p1_1">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="165" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <!-- 2. Form displayed -->
+        <mxCell id="m2" value="1.1: display package creation/edit form" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1" source="ab_p1_1" target="ab_tom1">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="195" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <!-- 3. TOM fills form and submits -->
+        <mxCell id="m3" value="2: enterPackageDetails(name, destination, price,&#xa;    durationDays, description, imageFile, resourceIds)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1" source="ab_tom2" target="ab_p1_2">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="245" as="offset" /></mxGeometry>
+        </mxCell>
+
+        <!-- 4. Form submits POST to controller -->
+        <mxCell id="m4" value="3: POST /staff/tour-ops/package/new&#xa;    createPackage(packageDTO)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="285" y="310" as="sourcePoint" />
+            <mxPoint x="480" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 5. Controller validates -->
+        <mxCell id="m5_self" value="3.1: validate(name, basePrice,&#xa;       durationDays)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="340" as="sourcePoint" />
+            <mxPoint x="530" y="340" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="530" y="340" />
+              <mxPoint x="530" y="360" />
+              <mxPoint x="490" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ALT fragment for validation -->
+        <mxCell id="alt1" value="alt" style="shape=mxgraph.sysml.package;labelX=5;labelY=15;align=left;spacingLeft=5;fontSize=11;fontStyle=1;whiteSpace=wrap;html=1;overflow=hidden;fillColor=none;strokeColor=#B85450;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="200" y="370" width="930" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1_guard" value="[validation passes — all required fields valid, basePrice &gt; 0]" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="240" y="388" width="400" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- 5a. Controller calls ConflictDetectionService -->
+        <mxCell id="m6" value="3.2: hasConflict(resourceId, startDate, endDate)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="430" as="sourcePoint" />
+            <mxPoint x="885" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Loop for each resource -->
+        <mxCell id="loop1" value="loop" style="shape=mxgraph.sysml.package;labelX=5;labelY=15;align=left;spacingLeft=5;fontSize=10;fontStyle=1;whiteSpace=wrap;html=1;overflow=hidden;fillColor=none;strokeColor=#6C8EBF;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="460" y="410" width="490" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="loop1_guard" value="[for each resourceId in packageDTO.resourceIds]" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=9;fontStyle=2;fontColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="500" y="425" width="300" height="15" as="geometry" />
+        </mxCell>
+
+        <!-- Return from conflict check -->
+        <mxCell id="m7" value="false (no conflict)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="885" y="480" as="sourcePoint" />
+            <mxPoint x="490" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ALT else for validation fails -->
+        <mxCell id="alt1_else" value="" style="line;strokeWidth=1;dashed=1;dashPattern=5 5;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=10;rotatable=0;labelPosition=left;points=[];portConstraint=eastwest;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="200" y="490" width="930" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="alt1_else_label" value="[else — validation fails: missing fields, basePrice &lt;= 0, or resource conflict]" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="240" y="495" width="450" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Return validation error -->
+        <mxCell id="m8" value="return &quot;catalog/package-form&quot; with errorMessage" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;fontColor=#B85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="520" as="sourcePoint" />
+            <mxPoint x="285" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 6. Controller calls PackageService.createPackage -->
+        <mxCell id="m9" value="4: createPackage(name, destination, description,&#xa;    basePrice, durationDays, imageData,&#xa;    imageMimeType, origin, createdBy, DRAFT)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="560" as="sourcePoint" />
+            <mxPoint x="685" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 7. Service validates and creates Package entity -->
+        <mxCell id="m10" value="4.1: new Package(name, destination,&#xa;      description, basePrice, ...)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="695" y="590" as="sourcePoint" />
+            <mxPoint x="1075" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Return Package entity -->
+        <mxCell id="m11" value="pkg : Package" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1075" y="610" as="sourcePoint" />
+            <mxPoint x="695" y="610" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 8. Service saves via repository -->
+        <mxCell id="m12" value="4.2: save(pkg)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="695" y="640" as="sourcePoint" />
+            <mxPoint x="1270" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Return saved -->
+        <mxCell id="m13" value="savedPkg : Package" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1270" y="670" as="sourcePoint" />
+            <mxPoint x="695" y="670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Return to controller -->
+        <mxCell id="m14" value="savedPkg : Package (status=DRAFT)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="685" y="700" as="sourcePoint" />
+            <mxPoint x="490" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 9. Controller creates resource assignments -->
+        <mxCell id="m15" value="5: reserveResource(resourceId, packageId,&#xa;    null, startDate, endDate) [for each resource]" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="740" as="sourcePoint" />
+            <mxPoint x="885" y="740" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Return -->
+        <mxCell id="m16" value="ResourceAssignment (RESERVED)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="885" y="770" as="sourcePoint" />
+            <mxPoint x="490" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 10. Controller sets status to DRAFT and redirects -->
+        <mxCell id="m17" value="6: redirect /staff/tour-ops/packages&#xa;    with successMessage" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="810" as="sourcePoint" />
+            <mxPoint x="285" y="810" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 11. TOM reviews and submits for approval -->
+        <mxCell id="m18" value="7: updatePackageStatus(id, PUBLISHED)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="99" y="870" as="sourcePoint" />
+            <mxPoint x="275" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- OPT fragment for GM approval -->
+        <mxCell id="opt1" value="opt" style="shape=mxgraph.sysml.package;labelX=5;labelY=15;align=left;spacingLeft=5;fontSize=11;fontStyle=1;whiteSpace=wrap;html=1;overflow=hidden;fillColor=none;strokeColor=#82b366;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="200" y="920" width="1350" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="opt1_guard" value="[General Manager approval required for new packages]" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=10;fontStyle=2;fontColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="240" y="937" width="380" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- Notify GM -->
+        <mxCell id="m19" value="8: notifyApprovalRequired(packageId)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=0;curved=0;rounded=0;fontSize=10;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="490" y="960" as="sourcePoint" />
+            <mxPoint x="1480" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- GM reviews and approves -->
+        <mxCell id="m20" value="9: approvePackage(packageId)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1480" y="990" as="sourcePoint" />
+            <mxPoint x="1280" y="990" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Repository updates status to Published -->
+        <mxCell id="m21" value="9.1: updateStatus(id, PUBLISHED)&#xa;     set publishedAt = now()" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1280" y="1010" as="sourcePoint" />
+            <mxPoint x="1080" y="1010" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Return confirmation to GM -->
+        <mxCell id="m22" value="package published successfully" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1270" y="1030" as="sourcePoint" />
+            <mxPoint x="1480" y="1030" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Notes -->
+        <mxCell id="note1" value="&lt;b&gt;Notes:&lt;/b&gt;&lt;br&gt;• Package starts as DRAFT status&lt;br&gt;• Image stored as VARBINARY via ImageUploadUtil.toByteArray()&lt;br&gt;• Resources assigned with RESERVED status via ResourceAssignment&lt;br&gt;• GM approval modeled per UC#2 spec (opt fragment)&lt;br&gt;• Project uses PackageStatus enum: DRAFT → PUBLISHED → INACTIVE" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fontSize=9;align=left;spacingLeft=5;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1060" width="420" height="80" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="diagram02" name="02 - Booking &amp; Resource Availability">
+    <mxGraphModel dx="2200" dy="1800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Frame -->
+        <mxCell id="f02" value="sd UC#17 — Add/Update Resource with Cost + UC#4 — Detect Booking Conflicts and Resolve" style="shape=mxgraph.sysml.package;labelX=10;labelY=18;align=left;spacingLeft=10;fontSize=14;fontStyle=1;whiteSpace=wrap;html=1;overflow=hidden;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1600" height="1350" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ACTORS ===== -->
+        <mxCell id="a_tom2" value="Tour Operations&#xa;Manager" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="60" width="30" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- ===== PARTICIPANTS ===== -->
+        <mxCell id="b_p1" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;resourceForm :&lt;br&gt;resource-form.html&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="190" y="65" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="b_p2" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: TourOpsController&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="390" y="65" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="b_p3" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: ResourceService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="600" y="65" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="b_p4" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: ConflictDetection&#xa;Service&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="800" y="65" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="b_p5" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: AvailabilityService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="65" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="b_p6" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: Resource&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="65" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="b_p7" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: ResourceRepository&#xa;/ ResourceAssignment&#xa;Repository&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="55" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ===== LIFELINES ===== -->
+        <mxCell id="bll1" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="85" y="130" width="1" height="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="bll2" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="260" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="bll3" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="465" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="bll4" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="670" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="bll5" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="875" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="bll6" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1085" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="bll7" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="bll8" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1485" y="125" width="1" height="1225" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ACTIVATION BARS ===== -->
+        <!-- Actor: TOM -->
+        <mxCell id="b_ab_tom1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="80" y="170" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ab_tom2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="80" y="245" width="10" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ab_tom3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="80" y="660" width="10" height="30" as="geometry" />
+        </mxCell>
+        <!-- Boundary: resourceForm -->
+        <mxCell id="b_ab_p1_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="255" y="170" width="10" height="100" as="geometry" />
+        </mxCell>
+        <!-- Control: TourOpsController -->
+        <mxCell id="b_ab_p2_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="460" y="280" width="10" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ab_p2_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="460" y="660" width="10" height="560" as="geometry" />
+        </mxCell>
+        <!-- Control: ResourceService -->
+        <mxCell id="b_ab_p3_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="665" y="310" width="10" height="200" as="geometry" />
+        </mxCell>
+        <!-- Control: ConflictDetectionService -->
+        <mxCell id="b_ab_p4_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="870" y="790" width="10" height="75" as="geometry" />
+        </mxCell>
+        <!-- Control: AvailabilityService -->
+        <mxCell id="b_ab_p5_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="940" width="10" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ab_p5_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="1140" width="10" height="45" as="geometry" />
+        </mxCell>
+        <!-- Entity: Resource -->
+        <!-- (Resource entity not directly called in this diagram — interactions go via Repository) -->
+        <!-- Repository: ResourceRepository / ResourceAssignmentRepository -->
+        <mxCell id="b_ab_p7_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="410" width="10" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ab_p7_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="700" width="10" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ab_p7_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="820" width="10" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ab_p7_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="970" width="10" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- ============ SECTION 1: UC#17 — Add/Update Resource ============ -->
+        <mxCell id="sec1_label" value="— UC#17: Add / Update Resource with Cost —" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontStyle=5;fontColor=#1A237E;" vertex="1" parent="1">
+          <mxGeometry x="500" y="140" width="400" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- 1. TOM navigates to resource form -->
+        <mxCell id="bm1" value="1: navigates to /staff/tour-ops/resource/new" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="180" as="sourcePoint" />
+            <mxPoint x="255" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 2. Form displays -->
+        <mxCell id="bm2" value="1.1: display resource form&#xa;(type, name, unitCost, capacity, ...)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="255" y="210" as="sourcePoint" />
+            <mxPoint x="90" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 3. TOM enters details -->
+        <mxCell id="bm3" value="2: enterResourceDetails(resourceType, name,&#xa;    unitCost, plateNumber, seatCapacity, ...)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="255" as="sourcePoint" />
+            <mxPoint x="255" y="255" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 4. POST to controller -->
+        <mxCell id="bm4" value="3: POST createResource(resource)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="265" y="290" as="sourcePoint" />
+            <mxPoint x="460" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 5. Controller calls service -->
+        <mxCell id="bm5" value="3.1: createResource(resource)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="320" as="sourcePoint" />
+            <mxPoint x="665" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ALT for validation -->
+        <mxCell id="balt1" value="alt" style="shape=mxgraph.sysml.package;labelX=5;labelY=15;align=left;spacingLeft=5;fontSize=11;fontStyle=1;fillColor=none;strokeColor=#B85450;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="380" y="335" width="430" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="balt1g" value="[name not blank, unitCost ≥ 0, resourceType not null]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="420" y="352" width="350" height="15" as="geometry" />
+        </mxCell>
+
+        <!-- Service validates and saves -->
+        <mxCell id="bm6" value="3.1.1: validate(name, unitCost, type)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="675" y="380" as="sourcePoint" />
+            <mxPoint x="715" y="380" as="targetPoint" />
+            <Array as="points"><mxPoint x="715" y="380" /><mxPoint x="715" y="400" /><mxPoint x="675" y="400" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="bm7" value="3.1.2: save(resource)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="675" y="420" as="sourcePoint" />
+            <mxPoint x="1480" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="bm8" value="resource (ACTIVE)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1480" y="445" as="sourcePoint" />
+            <mxPoint x="675" y="445" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Else validation fails -->
+        <mxCell id="balt1e" value="" style="line;strokeWidth=1;dashed=1;dashPattern=5 5;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="380" y="470" width="430" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="balt1el" value="[else — ValidationException: name blank, cost negative, or type null]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="420" y="475" width="400" height="15" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bm9" value="throw ValidationException" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;fontColor=#B85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="665" y="500" as="sourcePoint" />
+            <mxPoint x="470" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Return success to TOM -->
+        <mxCell id="bm10" value="redirect /staff/tour-ops/resources&#xa;successMessage: &quot;Resource added successfully&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="460" y="550" as="sourcePoint" />
+            <mxPoint x="90" y="550" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ============ SECTION DIVIDER ============ -->
+        <mxCell id="divider" value="" style="line;strokeWidth=2;strokeColor=#666666;dashed=1;dashPattern=10 5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="600" width="1560" height="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ SECTION 2: UC#4 — Detect Conflicts ============ -->
+        <mxCell id="sec2_label" value="— UC#4: Detect Booking Conflicts and Resolve Resource Assignments —" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontStyle=5;fontColor=#1A237E;" vertex="1" parent="1">
+          <mxGeometry x="400" y="615" width="500" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- New booking request arrives -->
+        <mxCell id="bm11" value="1: createBooking(customerId, packageId,&#xa;    startDate, endDate, travelers)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="670" as="sourcePoint" />
+            <mxPoint x="460" y="670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Controller calls BookingService (implied) then conflict check -->
+        <mxCell id="bm12" value="1.1: findByPackageId(packageId)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="710" as="sourcePoint" />
+            <mxPoint x="1480" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="bm13" value="List&lt;ResourceAssignment&gt;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1480" y="735" as="sourcePoint" />
+            <mxPoint x="470" y="735" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Loop: check each resource -->
+        <mxCell id="bloop2" value="loop" style="shape=mxgraph.sysml.package;labelX=5;labelY=15;align=left;spacingLeft=5;fontSize=10;fontStyle=1;fillColor=none;strokeColor=#6C8EBF;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="440" y="750" width="1120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="bloop2g" value="[for each ResourceAssignment ra in packageAssignments]" style="text;html=1;align=left;fontSize=9;fontStyle=2;fontColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="480" y="765" width="380" height="15" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bm14" value="2: hasConflict(ra.resourceId, startDate, endDate)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="800" as="sourcePoint" />
+            <mxPoint x="870" y="800" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="bm15" value="2.1: findOverlapping(resourceId, startDate, endDate)&#xa;     WHERE status IN (RESERVED, CONFIRMED)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="830" as="sourcePoint" />
+            <mxPoint x="1480" y="830" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="bm16" value="List&lt;ResourceAssignment&gt; overlapping" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1480" y="855" as="sourcePoint" />
+            <mxPoint x="880" y="855" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ALT: conflict or no conflict -->
+        <mxCell id="balt2" value="alt" style="shape=mxgraph.sysml.package;labelX=5;labelY=15;align=left;spacingLeft=5;fontSize=11;fontStyle=1;fillColor=none;strokeColor=#B85450;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="380" y="890" width="1180" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="balt2g" value="[no conflict — overlapping.isEmpty() == true]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="420" y="908" width="350" height="15" as="geometry" />
+        </mxCell>
+
+        <!-- No conflict: proceed with booking -->
+        <mxCell id="bm17" value="3: reserveResource(resourceId, packageId,&#xa;    bookingId, startDate, endDate)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="950" as="sourcePoint" />
+            <mxPoint x="1080" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="bm18" value="3.1: save(ResourceAssignment(RESERVED))" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1090" y="980" as="sourcePoint" />
+            <mxPoint x="1480" y="980" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="bm19" value="ResourceAssignment (RESERVED)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1480" y="1005" as="sourcePoint" />
+            <mxPoint x="470" y="1005" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="bm20" value="4: booking confirmed — resource calendar updated" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="460" y="1040" as="sourcePoint" />
+            <mxPoint x="90" y="1040" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ELSE: conflict detected -->
+        <mxCell id="balt2e" value="" style="line;strokeWidth=1;dashed=1;dashPattern=5 5;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1070" width="1180" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="balt2el" value="[conflict detected — overlapping.isEmpty() == false]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="420" y="1078" width="400" height="15" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bm21" value="5: throw ResourceConflictException&#xa;   (&quot;Resource {name} is already booked for {dates}&quot;)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;fontColor=#B85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="1110" as="sourcePoint" />
+            <mxPoint x="470" y="1110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Suggest alternatives -->
+        <mxCell id="bm22" value="5.1: getAvailableResources(startDate, endDate)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="1150" as="sourcePoint" />
+            <mxPoint x="1080" y="1150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="bm23" value="List&lt;Resource&gt; availableAlternatives" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="1175" as="sourcePoint" />
+            <mxPoint x="470" y="1175" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="bm24" value="6: display conflict warning + alternative resources/dates" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;fontColor=#B85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="460" y="1210" as="sourcePoint" />
+            <mxPoint x="90" y="1210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Note -->
+        <mxCell id="note2" value="&lt;b&gt;Notes:&lt;/b&gt;&lt;br&gt;• UC#17 flow: Resource created with unitCost stored in Resource entity, status=ACTIVE&lt;br&gt;• UC#4 flow: ConflictDetectionService.hasConflict() queries ResourceAssignmentRepository.findOverlapping()&lt;br&gt;• Overlap = startDate ≤ existingEnd AND endDate ≥ existingStart WHERE status IN (RESERVED, CONFIRMED)&lt;br&gt;• AvailabilityService provides alternative resources on conflict" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fontSize=9;align=left;spacingLeft=5;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1280" width="520" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="diagram03" name="03 - Trip Planning &amp; Quotation">
+    <mxGraphModel dx="2200" dy="1800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="f03" value="sd UC#5 — Submit Custom Trip Request &amp; Receive Quotation + UC#7 — Convert Quotation to Booking" style="shape=mxgraph.sysml.package;labelX=10;labelY=18;align=left;spacingLeft=10;fontSize=14;fontStyle=1;whiteSpace=wrap;html=1;overflow=hidden;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1600" height="1450" as="geometry" />
+        </mxCell>
+
+        <!-- ACTORS -->
+        <mxCell id="c_cust" value="Customer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="30" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cons" value="Travel&#xa;Consultant" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="60" width="30" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- PARTICIPANTS -->
+        <mxCell id="c_p1" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;requestForm :&lt;br&gt;request-form.html&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="170" y="65" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c_p2" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: TripRequest&#xa;Controller&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="350" y="65" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c_p3" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: TripRequest&#xa;Service&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="520" y="65" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c_p4" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: Consultant&#xa;Controller&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="690" y="65" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c_p5" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: QuotationService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="870" y="65" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c_p6" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: SystemConfig&#xa;Service&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="65" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c_p7" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;entity / repo&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: Quotation&#xa;Repository&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="65" width="130" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- LIFELINES -->
+        <mxCell id="cll1" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="75" y="130" width="1" height="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="cll2" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="240" y="120" width="1" height="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="cll3" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="415" y="120" width="1" height="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="cll4" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="580" y="120" width="1" height="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="cll5" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="755" y="120" width="1" height="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="cll6" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="940" y="120" width="1" height="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="cll7" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1125" y="120" width="1" height="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="cll8" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1305" y="120" width="1" height="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="cll9" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1515" y="130" width="1" height="1320" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ACTIVATION BARS ===== -->
+        <!-- Actor: Customer -->
+        <mxCell id="c_ab_cust1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="170" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ab_cust2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="800" width="10" height="80" as="geometry" />
+        </mxCell>
+        <!-- Boundary: requestForm -->
+        <mxCell id="c_ab_p1_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="235" y="170" width="10" height="50" as="geometry" />
+        </mxCell>
+        <!-- Control: TripRequestController -->
+        <mxCell id="c_ab_p2_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="410" y="200" width="10" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ab_p2_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="410" y="800" width="10" height="50" as="geometry" />
+        </mxCell>
+        <!-- Control: TripRequestService -->
+        <mxCell id="c_ab_p3_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="575" y="235" width="10" height="110" as="geometry" />
+        </mxCell>
+        <!-- Control: ConsultantController -->
+        <mxCell id="c_ab_p4_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="750" y="400" width="10" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ab_p4_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="750" y="1020" width="10" height="420" as="geometry" />
+        </mxCell>
+        <!-- Control: QuotationService -->
+        <mxCell id="c_ab_p5_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="935" y="560" width="10" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ab_p5_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="935" y="890" width="10" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ab_p5_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="935" y="1050" width="10" height="370" as="geometry" />
+        </mxCell>
+        <!-- Control: SystemConfigService -->
+        <mxCell id="c_ab_p6_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="430" width="10" height="40" as="geometry" />
+        </mxCell>
+        <!-- Repository: QuotationRepository -->
+        <mxCell id="c_ab_p7_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="300" width="10" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ab_p7_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="670" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ab_p7_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="920" width="10" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ab_p7_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="1120" width="10" height="145" as="geometry" />
+        </mxCell>
+        <!-- Actor: Travel Consultant -->
+        <mxCell id="c_ab_cons1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="400" width="10" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ab_cons2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="520" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ab_cons3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="1020" width="10" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ============ UC#5 FLOW ============ -->
+        <mxCell id="cs1l" value="— UC#5: Submit Custom Trip Request and Receive Quotation —" style="text;html=1;align=center;fontSize=12;fontStyle=5;fontColor=#1A237E;" vertex="1" parent="1">
+          <mxGeometry x="400" y="140" width="500" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- Customer submits trip request -->
+        <mxCell id="cm1" value="1: submitTripRequest(budget, startDate,&#xa;    endDate, interests, numberOfTravelers)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="180" as="sourcePoint" /><mxPoint x="235" y="180" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm2" value="2: POST /customer/trip-request/new" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="245" y="210" as="sourcePoint" /><mxPoint x="410" y="210" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm3" value="2.1: submitTripRequest(customerId, customerName,&#xa;      budget, startDate, endDate, interests, ...)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="245" as="sourcePoint" /><mxPoint x="575" y="245" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm4" value="2.1.1: validate(budget &gt; 0, dates in future)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="585" y="275" as="sourcePoint" /><mxPoint x="625" y="275" as="targetPoint" />
+            <Array as="points"><mxPoint x="625" y="275" /><mxPoint x="625" y="295" /><mxPoint x="585" y="295" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cm5" value="2.1.2: save(tripRequest) — status=SUBMITTED" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="585" y="310" as="sourcePoint" /><mxPoint x="1300" y="310" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm6" value="tripRequest : TripRequest (SUBMITTED)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1300" y="335" as="sourcePoint" /><mxPoint x="420" y="335" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm7" value="redirect /customer/trip-requests" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="410" y="360" as="sourcePoint" /><mxPoint x="80" y="360" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- Consultant reviews request and builds quotation -->
+        <mxCell id="cm8" value="3: reviewTripRequest(requestId) — opens quotation-builder" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1510" y="410" as="sourcePoint" /><mxPoint x="760" y="410" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm9" value="3.1: getProfitMarginPercentage()" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="760" y="440" as="sourcePoint" /><mxPoint x="1120" y="440" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm10" value="15.00 (default margin)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1120" y="460" as="sourcePoint" /><mxPoint x="760" y="460" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm11" value="display quotation-builder.html&#xa;(resources, margin, request details)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="750" y="485" as="sourcePoint" /><mxPoint x="1510" y="485" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- Consultant selects resources and creates quotation -->
+        <mxCell id="cm12" value="4: selectResources(resourceIds, quantities)&#xa;    and POST createQuotation()" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1510" y="530" as="sourcePoint" /><mxPoint x="760" y="530" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm13" value="4.1: createQuotation(tripRequestId,&#xa;      consultantId, profitMarginPercent,&#xa;      lines, itineraryNotes)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="760" y="570" as="sourcePoint" /><mxPoint x="935" y="570" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- QuotationService calculates cost -->
+        <mxCell id="cm14" value="4.1.1: baseSubtotal = Σ lineCost&#xa;4.1.2: totalCost = CostCalculationUtil&#xa;  .calculateTotalCost(baseSubtotal, margin)&#xa;4.1.3: status = SENT" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="945" y="610" as="sourcePoint" /><mxPoint x="985" y="610" as="targetPoint" />
+            <Array as="points"><mxPoint x="985" y="610" /><mxPoint x="985" y="660" /><mxPoint x="945" y="660" /></Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="cm15" value="4.1.4: save(quotation)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="945" y="680" as="sourcePoint" /><mxPoint x="1300" y="680" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm16" value="4.1.5: updateStatus(tripRequest, QUOTED)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="945" y="710" as="sourcePoint" /><mxPoint x="1300" y="710" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm17" value="quotation : Quotation (SENT)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="935" y="740" as="sourcePoint" /><mxPoint x="760" y="740" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm18" value="redirect /staff/consultant/trip-requests" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="750" y="765" as="sourcePoint" /><mxPoint x="1510" y="765" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- Customer views and accepts quotation -->
+        <mxCell id="cm19" value="5: viewQuotation(quotationId)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="810" as="sourcePoint" /><mxPoint x="410" y="810" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm20" value="display quotation-detail.html" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="410" y="835" as="sourcePoint" /><mxPoint x="80" y="835" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm21" value="6: acceptQuotation(quotationId)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="870" as="sourcePoint" /><mxPoint x="410" y="870" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm22" value="6.1: acceptQuotation(quotationId)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="420" y="900" as="sourcePoint" /><mxPoint x="935" y="900" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm23" value="6.1.1: status = APPROVED&#xa;6.1.2: tripRequest.status = ACCEPTED" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="945" y="930" as="sourcePoint" /><mxPoint x="1300" y="930" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- ============ UC#7 FLOW ============ -->
+        <mxCell id="divider3" value="" style="line;strokeWidth=2;strokeColor=#666666;dashed=1;dashPattern=10 5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="980" width="1560" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs2l" value="— UC#7: Convert Quotation to Booking —" style="text;html=1;align=center;fontSize=12;fontStyle=5;fontColor=#1A237E;" vertex="1" parent="1">
+          <mxGeometry x="500" y="990" width="400" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cm24" value="7: convertToBooking(quotationId)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1510" y="1030" as="sourcePoint" /><mxPoint x="760" y="1030" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="cm25" value="7.1: convertQuotationToBooking(quotationId)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="760" y="1060" as="sourcePoint" /><mxPoint x="935" y="1060" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- ALT: approved or not -->
+        <mxCell id="calt1" value="alt" style="shape=mxgraph.sysml.package;labelX=5;labelY=15;align=left;spacingLeft=5;fontSize=11;fontStyle=1;fillColor=none;strokeColor=#B85450;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="720" y="1080" width="640" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="calt1g" value="[quotation.status == APPROVED]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="760" y="1098" width="250" height="15" as="geometry" />
+        </mxCell>
+
+        <!-- Create Package from quotation -->
+        <mxCell id="cm26" value="7.1.1: create Package(name=&quot;Custom Tour: {customer}&quot;,&#xa;       origin=FROM_QUOTATION, status=PUBLISHED,&#xa;       basePrice=totalCost)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="945" y="1130" as="sourcePoint" /><mxPoint x="1300" y="1130" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- Create Booking -->
+        <mxCell id="cm27" value="7.1.2: create Booking(customerId, packageId,&#xa;       startDate, endDate, totalCost,&#xa;       status=PENDING_PAYMENT)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="945" y="1190" as="sourcePoint" /><mxPoint x="1300" y="1190" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- Update statuses -->
+        <mxCell id="cm28" value="7.1.3: quotation.status = CONVERTED&#xa;7.1.4: tripRequest.status = CONVERTED_TO_BOOKING" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="945" y="1250" as="sourcePoint" /><mxPoint x="1300" y="1250" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="cm29" value="booking : Booking (PENDING_PAYMENT)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="935" y="1290" as="sourcePoint" /><mxPoint x="760" y="1290" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- ELSE: not approved -->
+        <mxCell id="calt1e" value="" style="line;strokeWidth=1;dashed=1;dashPattern=5 5;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="720" y="1340" width="640" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="calt1el" value="[else — quotation not APPROVED → throw ValidationException]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="760" y="1348" width="400" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="cm30" value="throw ValidationException(&quot;Only approved quotations can be converted&quot;)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;fontColor=#B85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="935" y="1380" as="sourcePoint" /><mxPoint x="760" y="1380" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- Return to consultant -->
+        <mxCell id="cm31" value="redirect /staff/consultant/trip-requests" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="750" y="1430" as="sourcePoint" /><mxPoint x="1510" y="1430" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="note3" value="&lt;b&gt;Notes:&lt;/b&gt;&lt;br&gt;• Total cost = CostCalculationUtil.calculateTotalCost(Σ(unitCost × qty), profitMarginPercent)&lt;br&gt;• Conversion auto-creates a Package (origin=FROM_QUOTATION) + Booking (PENDING_PAYMENT)&lt;br&gt;• QuotationStatus lifecycle: DRAFT → SENT → APPROVED → CONVERTED" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fontSize=9;align=left;spacingLeft=5;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1440" width="500" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="diagram04" name="04 - Payment &amp; Invoicing">
+    <mxGraphModel dx="2200" dy="1800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="f04" value="sd UC#8 — Process Payment &amp; Generate Invoice + UC#9 — Process Refund Request" style="shape=mxgraph.sysml.package;labelX=10;labelY=18;align=left;spacingLeft=10;fontSize=14;fontStyle=1;whiteSpace=wrap;html=1;overflow=hidden;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1600" height="1450" as="geometry" />
+        </mxCell>
+
+        <!-- ACTORS -->
+        <mxCell id="d_cust" value="Customer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="30" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="d_fin" value="Finance&#xa;Officer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="60" width="30" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- PARTICIPANTS -->
+        <mxCell id="d_p1" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;paymentForm :&lt;br&gt;payment-form.html&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="170" y="65" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="d_p2" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: PaymentController&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="360" y="65" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="d_p3" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: PaymentService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="560" y="65" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="d_p4" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;external&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: PaymentGateway&#xa;Service&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="750" y="65" width="150" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="d_p5" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: InvoiceService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="950" y="65" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="d_p6" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: RefundService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="65" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="d_p7" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: PaymentRepository&#xa;/ BookingService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="65" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- LIFELINES -->
+        <mxCell id="dll1" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="75" y="130" width="1" height="1330" as="geometry" />
+        </mxCell>
+        <mxCell id="dll2" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="240" y="120" width="1" height="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="dll3" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="435" y="120" width="1" height="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="dll4" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="630" y="120" width="1" height="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="dll5" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="825" y="120" width="1" height="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="dll6" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="120" width="1" height="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="dll7" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="120" width="1" height="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="dll8" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1375" y="120" width="1" height="1340" as="geometry" />
+        </mxCell>
+        <mxCell id="dll9" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1515" y="130" width="1" height="1330" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ACTIVATION BARS ===== -->
+        <!-- Actor: Customer -->
+        <mxCell id="d_ab_cust1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="175" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d_ab_cust2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="850" width="10" height="30" as="geometry" />
+        </mxCell>
+        <!-- Boundary: paymentForm -->
+        <mxCell id="d_ab_p1_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="235" y="175" width="10" height="55" as="geometry" />
+        </mxCell>
+        <!-- Control: PaymentController -->
+        <mxCell id="d_ab_p2_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="430" y="210" width="10" height="550" as="geometry" />
+        </mxCell>
+        <mxCell id="d_ab_p2_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="430" y="850" width="10" height="200" as="geometry" />
+        </mxCell>
+        <!-- Control: PaymentService -->
+        <mxCell id="d_ab_p3_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="625" y="245" width="10" height="490" as="geometry" />
+        </mxCell>
+        <!-- External: PaymentGatewayService -->
+        <mxCell id="d_ab_p4_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="820" y="280" width="10" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="d_ab_p4_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="820" y="330" width="10" height="40" as="geometry" />
+        </mxCell>
+        <!-- Control: InvoiceService -->
+        <mxCell id="d_ab_p5_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="520" width="10" height="75" as="geometry" />
+        </mxCell>
+        <!-- Control: RefundService -->
+        <mxCell id="d_ab_p6_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="885" width="10" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="d_ab_p6_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="1120" width="10" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="d_ab_p6_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="1330" width="10" height="80" as="geometry" />
+        </mxCell>
+        <!-- Repository: PaymentRepository / BookingService -->
+        <mxCell id="d_ab_p7_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="400" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d_ab_p7_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="480" width="10" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="d_ab_p7_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="550" width="10" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="d_ab_p7_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="970" width="10" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="d_ab_p7_5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="1210" width="10" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="d_ab_p7_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1370" y="1360" width="10" height="25" as="geometry" />
+        </mxCell>
+        <!-- Actor: Finance Officer -->
+        <mxCell id="d_ab_fin1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="1120" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="d_ab_fin2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="1330" width="10" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ============ UC#8 — Process Payment ============ -->
+        <mxCell id="ds1l" value="— UC#8: Process Payment and Generate Invoice —" style="text;html=1;align=center;fontSize=12;fontStyle=5;fontColor=#1A237E;" vertex="1" parent="1">
+          <mxGeometry x="450" y="140" width="400" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dm1" value="1: selectPaymentMethod(CREDIT_CARD)&#xa;    enterCardDetails(cardNumber, expiry, cvv)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="185" as="sourcePoint" /><mxPoint x="235" y="185" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm2" value="2: POST processPayment(bookingId, paymentDTO)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="245" y="220" as="sourcePoint" /><mxPoint x="430" y="220" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm3" value="2.1: makePayment(bookingId, customerId,&#xa;      amount, method, cardNumber)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="440" y="255" as="sourcePoint" /><mxPoint x="625" y="255" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- Gateway call -->
+        <mxCell id="dm4" value="2.1.1: generateTransactionId()" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="635" y="290" as="sourcePoint" /><mxPoint x="820" y="290" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm5" value="&quot;TXN-{timestamp}-{uuid}&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="820" y="310" as="sourcePoint" /><mxPoint x="635" y="310" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm6" value="2.1.2: simulatePayment(cardNumber)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="635" y="340" as="sourcePoint" /><mxPoint x="820" y="340" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- ALT: payment success / declined -->
+        <mxCell id="dalt1" value="alt" style="shape=mxgraph.sysml.package;labelX=5;labelY=15;align=left;spacingLeft=5;fontSize=11;fontStyle=1;fillColor=none;strokeColor=#B85450;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="340" y="360" width="1100" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="dalt1g" value="[payment successful — simulatePayment returns true]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="380" y="378" width="380" height="15" as="geometry" />
+        </mxCell>
+
+        <!-- Duplicate check -->
+        <mxCell id="dm7" value="2.1.3: processPayment(payment)&#xa;  → findByTransactionId(txnId)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="635" y="410" as="sourcePoint" /><mxPoint x="1370" y="410" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- No duplicate: verify and confirm -->
+        <mxCell id="dm8" value="2.1.4: payment.status = VERIFIED&#xa;       payment.processedAt = now()" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="635" y="440" as="sourcePoint" /><mxPoint x="675" y="440" as="targetPoint" />
+            <Array as="points"><mxPoint x="675" y="440" /><mxPoint x="675" y="465" /><mxPoint x="635" y="465" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dm9" value="2.1.5: bookingService.confirmBooking(bookingId)&#xa;  → booking.status = CONFIRMED" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="635" y="490" as="sourcePoint" /><mxPoint x="1370" y="490" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm10" value="2.1.6: invoiceService.generateInvoice(bookingId)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="635" y="530" as="sourcePoint" /><mxPoint x="1010" y="530" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm11" value="generate INV-{year}-{uuid}&#xa;status=PAID, dueDate=today+7" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1020" y="560" as="sourcePoint" /><mxPoint x="1370" y="560" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm12" value="invoice : Invoice (PAID)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1010" y="585" as="sourcePoint" /><mxPoint x="635" y="585" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm13" value="payment (VERIFIED)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="625" y="610" as="sourcePoint" /><mxPoint x="440" y="610" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm14" value="redirect /customer/booking/{id}&#xa;successMessage: &quot;Payment successful!&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="430" y="640" as="sourcePoint" /><mxPoint x="80" y="640" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- ELSE: payment declined -->
+        <mxCell id="dalt1e" value="" style="line;strokeWidth=1;dashed=1;dashPattern=5 5;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="340" y="680" width="1100" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dalt1el" value="[payment declined — simulatePayment returns false (card ends &quot;0000&quot;)]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="380" y="688" width="450" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="dm15" value="payment.status = DECLINED" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;fontColor=#B85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="625" y="720" as="sourcePoint" /><mxPoint x="440" y="720" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm16" value="redirect with errorMessage:&#xa;&quot;Payment declined. Please try again.&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;fontColor=#B85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="430" y="750" as="sourcePoint" /><mxPoint x="80" y="750" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- ============ DIVIDER ============ -->
+        <mxCell id="ddiv" value="" style="line;strokeWidth=2;strokeColor=#666666;dashed=1;dashPattern=10 5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="800" width="1560" height="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ UC#9 — Process Refund ============ -->
+        <mxCell id="ds2l" value="— UC#9: Process Refund Request —" style="text;html=1;align=center;fontSize=12;fontStyle=5;fontColor=#1A237E;" vertex="1" parent="1">
+          <mxGeometry x="500" y="815" width="350" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dm17" value="1: submitRefundRequest(bookingId, reason)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="860" as="sourcePoint" /><mxPoint x="430" y="860" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm18" value="1.1: requestRefund(bookingId, customerId,&#xa;      customerName, reason)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="440" y="895" as="sourcePoint" /><mxPoint x="1185" y="895" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm19" value="1.1.1: validate booking not CANCELLED&#xa;1.1.2: find VERIFIED payment&#xa;1.1.3: check no duplicate refund" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1195" y="925" as="sourcePoint" /><mxPoint x="1235" y="925" as="targetPoint" />
+            <Array as="points"><mxPoint x="1235" y="925" /><mxPoint x="1235" y="960" /><mxPoint x="1195" y="960" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dm20" value="1.1.4: save(refund) — status=REQUESTED,&#xa;       requestedAmount=payment.amount" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1195" y="980" as="sourcePoint" /><mxPoint x="1370" y="980" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm21" value="refund : Refund (REQUESTED)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1185" y="1010" as="sourcePoint" /><mxPoint x="440" y="1010" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm22" value="redirect with successMessage" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="430" y="1040" as="sourcePoint" /><mxPoint x="80" y="1040" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- Finance Officer reviews -->
+        <mxCell id="dalt2" value="alt" style="shape=mxgraph.sysml.package;labelX=5;labelY=15;align=left;spacingLeft=5;fontSize=11;fontStyle=1;fillColor=none;strokeColor=#B85450;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1080" width="1220" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="dalt2g" value="[Finance Officer approves refund]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1098" width="280" height="15" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dm23" value="2: approveRefund(refundId, decisionReason)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1510" y="1130" as="sourcePoint" /><mxPoint x="1195" y="1130" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm24" value="2.1: approvedAmount = requestedAmount (100%)&#xa;      status = APPROVED&#xa;      generate REF-{uuid} confirmation code" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1195" y="1165" as="sourcePoint" /><mxPoint x="1235" y="1165" as="targetPoint" />
+            <Array as="points"><mxPoint x="1235" y="1165" /><mxPoint x="1235" y="1200" /><mxPoint x="1195" y="1200" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dm25" value="2.2: bookingService.cancelBooking(bookingId)&#xa;  → booking.status = CANCELLED&#xa;  → releaseAssignmentsForBooking()" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1195" y="1220" as="sourcePoint" /><mxPoint x="1370" y="1220" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm26" value="refund (APPROVED) + confirmationCode" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1185" y="1260" as="sourcePoint" /><mxPoint x="1510" y="1260" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- ELSE: Finance Officer rejects -->
+        <mxCell id="dalt2e" value="" style="line;strokeWidth=1;dashed=1;dashPattern=5 5;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1300" width="1220" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dalt2el" value="[Finance Officer rejects refund]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="380" y="1308" width="250" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="dm27" value="3: rejectRefund(refundId, decisionReason)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1510" y="1340" as="sourcePoint" /><mxPoint x="1195" y="1340" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm28" value="3.1: status = REJECTED" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1195" y="1370" as="sourcePoint" /><mxPoint x="1370" y="1370" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="dm29" value="refund (REJECTED)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;fontColor=#B85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1185" y="1400" as="sourcePoint" /><mxPoint x="1510" y="1400" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="note4" value="&lt;b&gt;Notes:&lt;/b&gt;&lt;br&gt;• PaymentGatewayService simulates gateway: cards ending &quot;0000&quot; are declined&lt;br&gt;• Duplicate detection: findByTransactionId() checks existing VERIFIED payments&lt;br&gt;• Invoice auto-generated on verified payment with INV-{year}-{uuid} number&lt;br&gt;• RefundService implements 100% refund policy; approved refunds cancel booking + release resources" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fontSize=9;align=left;spacingLeft=5;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1440" width="520" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="diagram05" name="05 - Customer Communication &amp; Support">
+    <mxGraphModel dx="2200" dy="1800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="f05" value="sd UC#10 — Submit Inquiry/Complaint/Review + UC#11 — Track Inquiry Status" style="shape=mxgraph.sysml.package;labelX=10;labelY=18;align=left;spacingLeft=10;fontSize=14;fontStyle=1;whiteSpace=wrap;html=1;overflow=hidden;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1600" height="1350" as="geometry" />
+        </mxCell>
+
+        <!-- ACTORS -->
+        <mxCell id="e_cust" value="Customer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="30" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cro" value="Customer&#xa;Relations Officer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="60" width="30" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- PARTICIPANTS -->
+        <mxCell id="e_p1" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;ticketForm :&lt;br&gt;submit-ticket.html&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="170" y="65" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p2" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: TicketController&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="370" y="65" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p3" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: TicketService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="570" y="65" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p4" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: TicketRouting&#xa;Service&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="760" y="65" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p5" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: SupportStaff&#xa;Controller&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="950" y="65" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p6" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;entity&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: Ticket /&#xa;TicketReply&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="65" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p7" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;repository&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: TicketRepository&#xa;/ TicketReply&#xa;Repository&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="55" width="140" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- LIFELINES -->
+        <mxCell id="ell1" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="75" y="130" width="1" height="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="ell2" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="240" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="ell3" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="440" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="ell4" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="635" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="ell5" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="825" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="ell6" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="ell7" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="ell8" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="125" width="1" height="1225" as="geometry" />
+        </mxCell>
+        <mxCell id="ell9" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1515" y="130" width="1" height="1220" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ACTIVATION BARS ===== -->
+        <!-- Actor: Customer -->
+        <mxCell id="e_ab_cust1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="180" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_cust2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="600" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_cust3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="720" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_cust4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="880" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_cust5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1230" width="10" height="30" as="geometry" />
+        </mxCell>
+        <!-- Boundary: ticketForm / submit-ticket.html -->
+        <mxCell id="e_ab_p1_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="235" y="180" width="10" height="75" as="geometry" />
+        </mxCell>
+        <!-- Control: TicketController -->
+        <mxCell id="e_ab_p2_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="435" y="270" width="10" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_p2_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="435" y="600" width="10" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_p2_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="435" y="720" width="10" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_p2_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="435" y="880" width="10" height="60" as="geometry" />
+        </mxCell>
+        <!-- Control: TicketService -->
+        <mxCell id="e_ab_p3_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="630" y="310" width="10" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_p3_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="630" y="630" width="10" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_p3_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="630" y="750" width="10" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_p3_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="630" y="910" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_p3_5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1010" width="10" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_p3_6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1130" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_p3_7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="630" y="1230" width="10" height="30" as="geometry" />
+        </mxCell>
+        <!-- Control: TicketRoutingService -->
+        <mxCell id="e_ab_p4_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="820" y="380" width="10" height="50" as="geometry" />
+        </mxCell>
+        <!-- Control: SupportStaffController -->
+        <mxCell id="e_ab_p5_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="970" width="10" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_p5_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="1100" width="10" height="60" as="geometry" />
+        </mxCell>
+        <!-- Entity: Ticket / TicketReply -->
+        <!-- (Interactions go via repository — no direct entity activation) -->
+        <!-- Repository: TicketRepository / TicketReplyRepository -->
+        <mxCell id="e_ab_p7_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1375" y="440" width="10" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_p7_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1375" y="1050" width="10" height="25" as="geometry" />
+        </mxCell>
+        <!-- Actor: Customer Relations Officer -->
+        <mxCell id="e_ab_cro1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="970" width="10" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ab_cro2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="1100" width="10" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ============ UC#10 ============ -->
+        <mxCell id="es1l" value="— UC#10: Submit Inquiry / Complaint / Review —" style="text;html=1;align=center;fontSize=12;fontStyle=5;fontColor=#1A237E;" vertex="1" parent="1">
+          <mxGeometry x="400" y="140" width="400" height="25" as="geometry" />
+        </mxCell>
+
+        <mxCell id="em1" value="1: fillTicketForm(subject, description,&#xa;    category, inquiryType)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="185" as="sourcePoint" /><mxPoint x="235" y="185" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em2" value="2: POST submitTicket(ticketDTO)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="245" y="220" as="sourcePoint" /><mxPoint x="435" y="220" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em3" value="2.1: createTicket(customerId, customerName,&#xa;      email, subject, description,&#xa;      category, inquiryType)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="445" y="260" as="sourcePoint" /><mxPoint x="630" y="260" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em4" value="2.1.1: validate(subject, description not blank)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="640" y="300" as="sourcePoint" /><mxPoint x="680" y="300" as="targetPoint" />
+            <Array as="points"><mxPoint x="680" y="300" /><mxPoint x="680" y="320" /><mxPoint x="640" y="320" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="em5" value="2.1.2: routeTicket(ticket)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="640" y="340" as="sourcePoint" /><mxPoint x="820" y="340" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em6" value="set department (PAYMENT→FINANCE,&#xa;GUIDE_QUALITY→TOUR_OPS, ...)&#xa;set priority (COMPLAINT→HIGH, ...)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="830" y="370" as="sourcePoint" /><mxPoint x="870" y="370" as="targetPoint" />
+            <Array as="points"><mxPoint x="870" y="370" /><mxPoint x="870" y="405" /><mxPoint x="830" y="405" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="em7" value="ticket routed" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="820" y="420" as="sourcePoint" /><mxPoint x="640" y="420" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em8" value="2.1.3: save(ticket) — status=OPEN" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="640" y="450" as="sourcePoint" /><mxPoint x="1375" y="450" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em9" value="ticket : Ticket (OPEN, ticketId)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1375" y="475" as="sourcePoint" /><mxPoint x="445" y="475" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em10" value="redirect /customer/support/tickets&#xa;successMessage with ticketId" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="435" y="505" as="sourcePoint" /><mxPoint x="80" y="505" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- ============ DIVIDER ============ -->
+        <mxCell id="ediv" value="" style="line;strokeWidth=2;strokeColor=#666666;dashed=1;dashPattern=10 5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="550" width="1560" height="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============ UC#11 ============ -->
+        <mxCell id="es2l" value="— UC#11: Track Inquiry / Complaint Status —" style="text;html=1;align=center;fontSize=12;fontStyle=5;fontColor=#1A237E;" vertex="1" parent="1">
+          <mxGeometry x="400" y="565" width="400" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- Customer views tickets -->
+        <mxCell id="em11" value="3: viewMyTickets()" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="610" as="sourcePoint" /><mxPoint x="435" y="610" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em12" value="3.1: getTicketsByCustomer(customerId)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="445" y="640" as="sourcePoint" /><mxPoint x="630" y="640" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em13" value="List&lt;Ticket&gt; (id, subject, status, date)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="630" y="665" as="sourcePoint" /><mxPoint x="445" y="665" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em14" value="display customer-tickets.html" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="435" y="690" as="sourcePoint" /><mxPoint x="80" y="690" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- Customer views ticket detail -->
+        <mxCell id="em15" value="4: viewTicketDetail(ticketId)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="730" as="sourcePoint" /><mxPoint x="435" y="730" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em16" value="4.1: getTicketById(id) + getReplies(ticketId)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="445" y="760" as="sourcePoint" /><mxPoint x="630" y="760" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em17" value="ticket + List&lt;TicketReply&gt; (ordered ASC)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="630" y="785" as="sourcePoint" /><mxPoint x="445" y="785" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em18" value="display customer-ticket-detail.html&#xa;(ticket, replies, status timeline)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="435" y="815" as="sourcePoint" /><mxPoint x="80" y="815" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- OPT: Customer adds follow-up -->
+        <mxCell id="eopt1" value="opt" style="shape=mxgraph.sysml.package;labelX=5;labelY=15;align=left;spacingLeft=5;fontSize=11;fontStyle=1;fillColor=none;strokeColor=#82b366;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="50" y="840" width="1510" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="eopt1g" value="[customer adds a follow-up reply]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="90" y="858" width="250" height="15" as="geometry" />
+        </mxCell>
+
+        <mxCell id="em19" value="5: replyAsCustomer(ticketId, message)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="890" as="sourcePoint" /><mxPoint x="435" y="890" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em20" value="5.1: addReply(ticketId, userId, name,&#xa;      message, isStaffReply=false)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="445" y="920" as="sourcePoint" /><mxPoint x="630" y="920" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- Staff responds -->
+        <mxCell id="em21" value="6: staffReply(ticketId, message)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1510" y="980" as="sourcePoint" /><mxPoint x="1020" y="980" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em22" value="6.1: addReply(ticketId, staffId, staffName,&#xa;      message, isStaffReply=true)&#xa;  → if OPEN, set status = IN_PROGRESS" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1020" y="1020" as="sourcePoint" /><mxPoint x="630" y="1020" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em23" value="6.1.1: save(ticketReply)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="640" y="1060" as="sourcePoint" /><mxPoint x="1375" y="1060" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- Staff updates status to RESOLVED -->
+        <mxCell id="em24" value="7: updateTicketStatus(ticketId, RESOLVED)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1510" y="1110" as="sourcePoint" /><mxPoint x="1020" y="1110" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="em25" value="7.1: updateStatus(ticketId, RESOLVED)&#xa;  → set resolvedAt = now()" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1020" y="1140" as="sourcePoint" /><mxPoint x="630" y="1140" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- OPT: Customer closes ticket -->
+        <mxCell id="eopt2" value="opt" style="shape=mxgraph.sysml.package;labelX=5;labelY=15;align=left;spacingLeft=5;fontSize=11;fontStyle=1;fillColor=none;strokeColor=#82b366;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1190" width="1510" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="eopt2g" value="[ticket status is RESOLVED and customer chooses to close]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1208" width="380" height="15" as="geometry" />
+        </mxCell>
+
+        <mxCell id="em26" value="8: updateStatus(ticketId, CLOSED)&#xa;  → set closedAt = now()" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="1240" as="sourcePoint" /><mxPoint x="630" y="1240" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="note5" value="&lt;b&gt;Notes:&lt;/b&gt;&lt;br&gt;• Auto-routing: TicketRoutingService maps category→department, inquiryType→priority&lt;br&gt;• Status lifecycle: OPEN → IN_PROGRESS → RESOLVED → CLOSED (+ SPAM)&lt;br&gt;• Replies are threaded via TicketReply entity with isStaffReply flag&lt;br&gt;• Staff reply on OPEN ticket auto-transitions to IN_PROGRESS" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fontSize=9;align=left;spacingLeft=5;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1290" width="480" height="65" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="diagram06" name="06 - User &amp; Account Management">
+    <mxGraphModel dx="2200" dy="1800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="f06" value="sd UC#15 — Create Staff Account + UC#12 — Customer Registration" style="shape=mxgraph.sysml.package;labelX=10;labelY=18;align=left;spacingLeft=10;fontSize=14;fontStyle=1;whiteSpace=wrap;html=1;overflow=hidden;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1600" height="1350" as="geometry" />
+        </mxCell>
+
+        <!-- ACTORS -->
+        <mxCell id="f_it" value="IT Systems&#xa;Officer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="30" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="f_cust" value="Customer&#xa;(New User)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="60" width="30" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- PARTICIPANTS -->
+        <mxCell id="f_p1" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;adminPanel :&lt;br&gt;user-form.html&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="170" y="65" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="f_p2" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: AdminController&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="370" y="65" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="f_p3" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: UserService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="570" y="65" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="f_p4" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: AuthService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="750" y="65" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="f_p5" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: AuditService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="930" y="65" width="120" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="f_p6" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;boundary&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;registerForm :&lt;br&gt;register.html&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="65" width="130" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="f_p7" value="&lt;font style=&quot;font-size:9px&quot;&gt;&amp;lt;&amp;lt;control&amp;gt;&amp;gt;&lt;/font&gt;&lt;br&gt;&lt;b&gt;: AuthController&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="65" width="130" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- LIFELINES -->
+        <mxCell id="fll1" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="75" y="130" width="1" height="1220" as="geometry" />
+        </mxCell>
+        <mxCell id="fll2" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="240" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="fll3" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="440" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="fll4" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="630" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="fll5" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="810" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="fll6" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="990" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="fll7" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1165" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="fll8" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1345" y="120" width="1" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="fll9" value="" style="dashed=1;dashPattern=5 5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="1515" y="130" width="1" height="1220" as="geometry" />
+        </mxCell>
+
+        <!-- ===== ACTIVATION BARS ===== -->
+        <!-- Actor: IT Systems Officer -->
+        <mxCell id="f_ab_it1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="190" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f_ab_it2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="70" y="260" width="10" height="25" as="geometry" />
+        </mxCell>
+        <!-- Boundary: adminPanel / user-form.html -->
+        <mxCell id="f_ab_p1_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="235" y="190" width="10" height="95" as="geometry" />
+        </mxCell>
+        <!-- Control: AdminController -->
+        <mxCell id="f_ab_p2_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="435" y="295" width="10" height="345" as="geometry" />
+        </mxCell>
+        <!-- Control: UserService -->
+        <mxCell id="f_ab_p3_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="625" y="335" width="10" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="f_ab_p3_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="625" y="870" width="10" height="245" as="geometry" />
+        </mxCell>
+        <!-- Control: AuthService -->
+        <mxCell id="f_ab_p4_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="805" y="415" width="10" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="f_ab_p4_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="805" y="945" width="10" height="40" as="geometry" />
+        </mxCell>
+        <!-- Control: AuditService -->
+        <mxCell id="f_ab_p5_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="985" y="545" width="10" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="f_ab_p5_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="985" y="1075" width="10" height="40" as="geometry" />
+        </mxCell>
+        <!-- Boundary: registerForm / register.html -->
+        <mxCell id="f_ab_p6_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="720" width="10" height="130" as="geometry" />
+        </mxCell>
+        <!-- Control: AuthController -->
+        <mxCell id="f_ab_p7_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="830" width="10" height="480" as="geometry" />
+        </mxCell>
+        <!-- Actor: Customer (New User) -->
+        <mxCell id="f_ab_cust1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="720" width="10" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f_ab_cust2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f0f0f0;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="790" width="10" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- ============ ALT FRAME ============ -->
+        <mxCell id="falt_main" value="alt" style="shape=mxgraph.sysml.package;labelX=5;labelY=15;align=left;spacingLeft=5;fontSize=13;fontStyle=1;fillColor=none;strokeColor=#1565C0;dashed=1;opacity=70;" vertex="1" parent="1">
+          <mxGeometry x="40" y="145" width="1560" height="1180" as="geometry" />
+        </mxCell>
+
+        <!-- ============ UC#15 — Staff Account ============ -->
+        <mxCell id="falt_g1" value="[Staff Account Creation — IT Systems Officer creates staff account via Admin Panel]" style="text;html=1;align=left;fontSize=11;fontStyle=3;fontColor=#1565C0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="163" width="600" height="18" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fm1" value="1: navigates to /admin/user/new" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="200" as="sourcePoint" /><mxPoint x="235" y="200" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm2" value="display staff account form&#xa;(name, email, password, role, phone)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="235" y="230" as="sourcePoint" /><mxPoint x="80" y="230" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm3" value="2: enterStaffDetails(email, name, password,&#xa;    role=TOUR_OPS_MANAGER, phoneNumber)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="80" y="270" as="sourcePoint" /><mxPoint x="235" y="270" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm4" value="3: POST createStaffUser(staffUserDTO)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="245" y="305" as="sourcePoint" /><mxPoint x="435" y="305" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm5" value="3.1: createStaffUser(email, name,&#xa;      password, role, phone,&#xa;      adminId, adminEmail, ipAddress)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="445" y="345" as="sourcePoint" /><mxPoint x="625" y="345" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- Validation -->
+        <mxCell id="fm6" value="3.1.1: existsByEmail(email)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="635" y="385" as="sourcePoint" /><mxPoint x="675" y="385" as="targetPoint" />
+            <Array as="points"><mxPoint x="675" y="385" /><mxPoint x="675" y="405" /><mxPoint x="635" y="405" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fm7" value="3.1.2: isPasswordValid(password)&#xa;  → regex: min 8 chars, 1 upper, 1 digit, 1 special" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="635" y="425" as="sourcePoint" /><mxPoint x="805" y="425" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm8" value="true" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="805" y="445" as="sourcePoint" /><mxPoint x="635" y="445" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm9" value="3.1.3: passwordEncoder.encode(password)&#xa;       → BCrypt hash" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="635" y="470" as="sourcePoint" /><mxPoint x="675" y="470" as="targetPoint" />
+            <Array as="points"><mxPoint x="675" y="470" /><mxPoint x="675" y="490" /><mxPoint x="635" y="490" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fm10" value="3.1.4: new User(email, name, hash,&#xa;       role, ACTIVE) → save()" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="635" y="510" as="sourcePoint" /><mxPoint x="675" y="510" as="targetPoint" />
+            <Array as="points"><mxPoint x="675" y="510" /><mxPoint x="675" y="530" /><mxPoint x="635" y="530" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fm11" value="3.1.5: logAction(adminId, &quot;STAFF_CREATED&quot;,&#xa;       &quot;Created {role} account for {email}&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="635" y="555" as="sourcePoint" /><mxPoint x="985" y="555" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm12" value="audit log recorded" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="985" y="575" as="sourcePoint" /><mxPoint x="635" y="575" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm13" value="staffUser : User (ACTIVE, role assigned)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="625" y="600" as="sourcePoint" /><mxPoint x="445" y="600" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm14" value="redirect /admin/users&#xa;successMessage: &quot;Staff account created&quot;" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="435" y="630" as="sourcePoint" /><mxPoint x="80" y="630" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- ============ ELSE DIVIDER ============ -->
+        <mxCell id="falt_else" value="" style="line;strokeWidth=1;dashed=1;dashPattern=8 4;strokeColor=#1565C0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="680" width="1560" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="falt_g2" value="[Customer Self-Registration — New customer registers via public registration page]" style="text;html=1;align=left;fontSize=11;fontStyle=3;fontColor=#1565C0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="690" width="580" height="18" as="geometry" />
+        </mxCell>
+
+        <!-- ============ UC#12 — Customer Registration ============ -->
+        <mxCell id="fm15" value="1: navigates to /auth/register" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1510" y="730" as="sourcePoint" /><mxPoint x="1170" y="730" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm16" value="display registration form&#xa;(name, email, password, phone)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1160" y="760" as="sourcePoint" /><mxPoint x="1510" y="760" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm17" value="2: enterRegistrationDetails(email, name,&#xa;    password, phoneNumber)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1510" y="800" as="sourcePoint" /><mxPoint x="1170" y="800" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm18" value="3: POST /auth/register&#xa;    registerUser(registerDTO)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1160" y="840" as="sourcePoint" /><mxPoint x="1340" y="840" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm19" value="3.1: registerCustomer(email, name,&#xa;      rawPassword, phoneNumber)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1340" y="880" as="sourcePoint" /><mxPoint x="635" y="880" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- Validation -->
+        <mxCell id="fm20" value="3.1.1: existsByEmail(email) → check unique" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="635" y="915" as="sourcePoint" /><mxPoint x="675" y="915" as="targetPoint" />
+            <Array as="points"><mxPoint x="675" y="915" /><mxPoint x="675" y="935" /><mxPoint x="635" y="935" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fm21" value="3.1.2: isPasswordValid(password)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="635" y="955" as="sourcePoint" /><mxPoint x="805" y="955" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm22" value="true" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="805" y="975" as="sourcePoint" /><mxPoint x="635" y="975" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm23" value="3.1.3: passwordEncoder.encode(password)&#xa;       → BCrypt hash" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="635" y="1000" as="sourcePoint" /><mxPoint x="675" y="1000" as="targetPoint" />
+            <Array as="points"><mxPoint x="675" y="1000" /><mxPoint x="675" y="1020" /><mxPoint x="635" y="1020" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fm24" value="3.1.4: new User(email, name, hash,&#xa;       CUSTOMER, ACTIVE) → save()" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="635" y="1040" as="sourcePoint" /><mxPoint x="675" y="1040" as="targetPoint" />
+            <Array as="points"><mxPoint x="675" y="1040" /><mxPoint x="675" y="1060" /><mxPoint x="635" y="1060" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fm25" value="3.1.5: logAction(userId, &quot;REGISTER&quot;,&#xa;       &quot;New customer registered: {email}&quot;)" style="html=1;verticalAlign=bottom;endArrow=block;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="635" y="1085" as="sourcePoint" /><mxPoint x="985" y="1085" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm26" value="audit log recorded" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="985" y="1105" as="sourcePoint" /><mxPoint x="635" y="1105" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="fm27" value="customerUser : User (ACTIVE, CUSTOMER)" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="625" y="1135" as="sourcePoint" /><mxPoint x="1340" y="1135" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <!-- ALT for validation failure -->
+        <mxCell id="falt2" value="alt" style="shape=mxgraph.sysml.package;labelX=5;labelY=15;align=left;spacingLeft=5;fontSize=10;fontStyle=1;fillColor=none;strokeColor=#B85450;dashed=1;opacity=60;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="1155" width="460" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="falt2g" value="[registration successful]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="1170" width="200" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="fm28" value="redirect /auth/login?registered=true" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1340" y="1200" as="sourcePoint" /><mxPoint x="1510" y="1200" as="targetPoint" /></mxGeometry>
+        </mxCell>
+        <mxCell id="falt2e" value="" style="line;strokeWidth=1;dashed=1;dashPattern=5 5;strokeColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="1230" width="460" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="falt2el" value="[else — email exists or password invalid]" style="text;html=1;align=left;fontSize=10;fontStyle=2;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="1238" width="300" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="fm29" value="return register.html with errorMessage" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;curved=0;rounded=0;fontSize=10;fontColor=#B85450;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1340" y="1260" as="sourcePoint" /><mxPoint x="1510" y="1260" as="targetPoint" /></mxGeometry>
+        </mxCell>
+
+        <mxCell id="note6" value="&lt;b&gt;Notes:&lt;/b&gt;&lt;br&gt;• UC#15: IT Systems Officer creates staff via AdminController → UserService.createStaffUser()&lt;br&gt;  Roles: TOUR_OPS_MANAGER, TRAVEL_CONSULTANT, FINANCE_OFFICER, CUSTOMER_RELATIONS_OFFICER, IT_SYSTEMS_OFFICER&lt;br&gt;• UC#12: Customer self-registers via AuthController → UserService.registerCustomer(), role=CUSTOMER&lt;br&gt;• Both flows: password validated by AuthService.isPasswordValid() (regex), hashed with BCrypt&lt;br&gt;• Both flows: audit logged via AuditService.logAction() — STAFF_CREATED / REGISTER" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;size=14;fontSize=9;align=left;spacingLeft=5;fillColor=#FFF3E0;strokeColor=#E65100;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1300" width="560" height="65" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,113 @@
+﻿================================================================================
+ISLAND TRAILS LANKA (PVT) LTD - DATABASE DESIGN (IT 2140)
+COMPREHENSIVE LIST OF M:N (MANY-TO-MANY) RELATIONSHIPS IN EER DIAGRAM
+================================================================================
+
+In Enhanced Entity-Relationship (EER) modeling, a Many-to-Many (M:N) relationship 
+occurs when multiple instances of Entity A can relate to multiple instances of 
+Entity B. In relational database implementation (schema-mssql.sql), these M:N 
+relationships are resolved using Associative Entities (Junction Tables) 
+containing foreign keys pointing to both parent entities.
+
+--------------------------------------------------------------------------------
+1. USER (Customer) <---> PACKAGE  [Resolved via BOOKING]
+--------------------------------------------------------------------------------
+* Relationship Name: Makes_Booking / Booked_As
+* Conceptual Cardinality: M:N (Many Customers can book Many Packages)
+* Associative Entity: BOOKING
+* Foreign Keys involved:
+  - customer_id  --> Foreign Key referencing USERS(id)
+  - package_id   --> Foreign Key referencing PACKAGES(id)
+* Business Logic:
+  - One Customer can place multiple bookings for different tour packages over time.
+  - One Tour Package can be booked by multiple different customers on various dates.
+* EER Structure:
+  USER (1) <--- (M) BOOKING (N) ---> (1) PACKAGE
+
+--------------------------------------------------------------------------------
+2. PACKAGE <---> RESOURCE  [Resolved via RESOURCE_ASSIGNMENT]
+--------------------------------------------------------------------------------
+* Relationship Name: Utilizes_Resource / Allocated_To
+* Conceptual Cardinality: M:N (Many Packages utilize Many Resources)
+* Associative Entity: RESOURCE_ASSIGNMENT
+* Foreign Keys involved:
+  - package_id   --> Foreign Key referencing PACKAGES(id)
+  - resource_id  --> Foreign Key referencing RESOURCES(id)
+* Business Logic:
+  - One Tour Package includes multiple Resources (e.g., specific Vehicles, Guides, Hotel Rooms, Activities).
+  - One Resource (e.g., a specific Tour Guide or Vehicle) can be assigned to multiple Tour Packages across different schedules.
+* EER Structure:
+  PACKAGE (1) <--- (M) RESOURCE_ASSIGNMENT (N) ---> (1) RESOURCE
+
+--------------------------------------------------------------------------------
+3. BOOKING <---> RESOURCE  [Resolved via RESOURCE_ASSIGNMENT]
+--------------------------------------------------------------------------------
+* Relationship Name: Assigned_Resource / Allocated_To
+* Conceptual Cardinality: M:N (Many Bookings require Many Resources)
+* Associative Entity: RESOURCE_ASSIGNMENT
+* Foreign Keys involved:
+  - booking_id   --> Foreign Key referencing BOOKINGS(id)
+  - resource_id  --> Foreign Key referencing RESOURCES(id)
+* Business Logic:
+  - A confirmed booking requires several resources allocated (vehicle, driver/guide, hotel stay, entry tickets).
+  - A single resource (e.g., hotel room or guide) is allocated to many bookings across different date ranges.
+* EER Structure:
+  BOOKING (1) <--- (M) RESOURCE_ASSIGNMENT (N) ---> (1) RESOURCE
+
+--------------------------------------------------------------------------------
+4. QUOTATION <---> RESOURCE  [Resolved via QUOTATION_LINE]
+--------------------------------------------------------------------------------
+* Relationship Name: Specifies_Resource / Contains_Line
+* Conceptual Cardinality: M:N (Many Quotations include Many Resources)
+* Weak Associative Entity: QUOTATION_LINE
+* Foreign Keys involved:
+  - quotation_id --> Foreign Key referencing QUOTATIONS(id)
+  - resource_id  --> Foreign Key referencing RESOURCES(id)
+* Business Logic:
+  - A customized quotation contains multiple line items specifying individual resources requested by the customer.
+  - A resource item (e.g., luxury SUV, specific excursion) can be quoted in multiple quotations for different customers.
+* EER Structure:
+  QUOTATION (1) <=== (M) QUOTATION_LINE (N) ---> (1) RESOURCE
+
+--------------------------------------------------------------------------------
+5. USER (Customer) <---> PACKAGE  [Resolved via REVIEW]
+--------------------------------------------------------------------------------
+* Relationship Name: Writes_Review / Reviews_Package
+* Conceptual Cardinality: M:N (Many Customers review Many Packages)
+* Associative Entity: REVIEW
+* Foreign Keys involved:
+  - customer_id  --> Foreign Key referencing USERS(id)
+  - package_id   --> Foreign Key referencing PACKAGES(id)
+* Business Logic:
+  - A customer can write reviews for multiple different tour packages they have experienced.
+  - A tour package receives feedback and ratings from multiple customers.
+* EER Structure:
+  USER (1) <--- (M) REVIEW (N) ---> (1) PACKAGE
+
+--------------------------------------------------------------------------------
+6. USER (Travel Consultant) <---> TRIP_REQUEST  [Resolved via QUOTATION]
+--------------------------------------------------------------------------------
+* Relationship Name: Prepares / Generates_Quote
+* Conceptual Cardinality: M:N (Many Staff handle Many Trip Requests)
+* Associative Entity: QUOTATION
+* Foreign Keys involved:
+  - consultant_id   --> Foreign Key referencing USERS(id)
+  - trip_request_id --> Foreign Key referencing TRIP_REQUESTS(id)
+* Business Logic:
+  - A Travel Consultant prepares quotations for multiple customer trip requests.
+  - A single Trip Request can have multiple quotation options/versions generated over time.
+* EER Structure:
+  USER (1) <--- (M) QUOTATION (N) ---> (1) TRIP_REQUEST
+
+================================================================================
+SUMMARY TABLE OF ALL M:N RELATIONSHIPS
+================================================================================
+#  | Entity A                 | Entity B                 | Resolving Entity / Table
+---+--------------------------+--------------------------+-----------------------
+1  | USER (Customer)          | PACKAGE                  | BOOKING
+2  | PACKAGE                  | RESOURCE                 | RESOURCE_ASSIGNMENT
+3  | BOOKING                  | RESOURCE                 | RESOURCE_ASSIGNMENT
+4  | QUOTATION                | RESOURCE                 | QUOTATION_LINE
+5  | USER (Customer)          | PACKAGE                  | REVIEW
+6  | USER (Travel Consultant) | TRIP_REQUEST             | QUOTATION
+================================================================================

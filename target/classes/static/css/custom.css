@@ -1,0 +1,96 @@
+:root {
+  --it-primary: #0f766e;
+  --it-primary-dark: #115e59;
+  --it-primary-light: #14b8a6;
+  --it-secondary: #d97706;
+  --it-accent: #f59e0b;
+  --it-dark: #0f172a;
+  --it-light: #f8fafc;
+  --it-card-bg: #ffffff;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #f1f5f9;
+  color: #334155;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--it-primary) !important;
+}
+
+.navbar-brand span {
+  color: var(--it-secondary);
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, #0f766e 0%, #042f2e 100%);
+  color: white;
+  padding: 4rem 1rem;
+  border-radius: 1rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 10px 25px -5px rgba(15, 118, 110, 0.3);
+}
+
+.card {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary {
+  background-color: var(--it-primary);
+  border-color: var(--it-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--it-primary-dark);
+  border-color: var(--it-primary-dark);
+}
+
+.btn-warning {
+  background-color: var(--it-secondary);
+  border-color: var(--it-secondary);
+  color: white;
+}
+
+.btn-warning:hover {
+  background-color: #b45309;
+  border-color: #b45309;
+  color: white;
+}
+
+.badge-role {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-weight: 600;
+}
+
+.stat-card {
+  border-left: 4px solid var(--it-primary);
+}
+
+.stat-card-warning {
+  border-left: 4px solid var(--it-secondary);
+}
+
+.footer {
+  background-color: #0f172a;
+  color: #94a3b8;
+  margin-top: auto;
+}

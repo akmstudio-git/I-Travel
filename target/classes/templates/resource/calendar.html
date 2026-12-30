@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>Resource Availability Calendar - Island Trails Lanka</title>
+</head>
+<body>
+<div th:fragment="content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <span class="badge bg-success px-3 py-2 rounded-pill fw-bold mb-2">Tour Operations</span>
+            <h2 class="fw-bold mb-1">Resource Availability Calendar</h2>
+            <p class="text-muted small">Live date-range reservations and scheduling conflict inspector</p>
+        </div>
+        <a th:href="@{/staff/tour-ops/reports/utilization}" class="btn btn-outline-primary fw-bold">
+            <i class="bi bi-bar-chart-line me-1"></i> Utilization Report
+        </a>
+    </div>
+
+    <!-- Date Range Selector -->
+    <div class="card shadow-sm border-0 rounded-4 p-4 bg-white mb-4">
+        <form th:action="@{/staff/tour-ops/calendar}" method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label text-muted small fw-bold">Start Date</label>
+                <input type="date" name="startDate" th:value="${startDate}" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label text-muted small fw-bold">End Date</label>
+                <input type="date" name="endDate" th:value="${endDate}" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary w-100 fw-bold"><i class="bi bi-filter me-1"></i> Refresh Schedule</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Calendar Table of Active Assignments -->
+    <div class="card shadow-sm border-0 rounded-4 p-4 bg-white">
+        <h5 class="fw-bold mb-3"><i class="bi bi-calendar-event text-primary me-2"></i> Reserved & Committed Assignments</h5>
+
+        <div class="table-responsive" th:if="${not #lists.isEmpty(assignments)}">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Assignment #</th>
+                        <th>Assigned Resource</th>
+                        <th>Type</th>
+                        <th>Blocked Tour Dates</th>
+                        <th>Status</th>
+                        <th>Tour Package / Booking</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="a : ${assignments}">
+                        <td class="fw-bold" th:text="'#' + ${a.id}">#1</td>
+                        <td>
+                            <div class="fw-bold text-dark" th:text="${resourceMap != null && resourceMap.containsKey(a.resourceId) ? resourceMap.get(a.resourceId).name : 'Resource #' + a.resourceId}">Toyota KDH Van</div>
+                            <small class="text-muted" th:text="'Resource ID: #' + ${a.resourceId}">#1</small>
+                        </td>
+                        <td>
+                            <span class="badge"
+                                  th:if="${resourceMap != null && resourceMap.containsKey(a.resourceId)}"
+                                  th:classappend="${resourceMap.get(a.resourceId).resourceType.name() == 'VEHICLE' ? 'bg-info text-dark' : (resourceMap.get(a.resourceId).resourceType.name() == 'GUIDE' ? 'bg-primary' : (resourceMap.get(a.resourceId).resourceType.name() == 'HOTEL_ROOM' ? 'bg-warning text-dark' : 'bg-success'))}"
+                                  th:text="${resourceMap.get(a.resourceId).resourceType}">VEHICLE</span>
+                        </td>
+                        <td>
+                            <span class="fw-semibold text-dark" th:text="${a.startDate} + ' &rarr; ' + ${a.endDate}">2026-09-01 &rarr; 2026-09-05</span>
+                            <div class="small text-danger fw-bold"><i class="bi bi-lock-fill me-1"></i> Blocked / Protected</div>
+                        </td>
+                        <td>
+                            <span class="badge" th:classappend="${a.status.name() == 'CONFIRMED' ? 'bg-success' : 'bg-warning text-dark'}" th:text="${a.status}">RESERVED</span>
+                        </td>
+                        <td>
+                            <div th:if="${a.packageId != null}">
+                                <span class="fw-bold text-primary" th:text="${packageMap != null && packageMap.containsKey(a.packageId) ? packageMap.get(a.packageId) : 'Package #' + a.packageId}">Package Name</span>
+                                <small class="text-muted d-block" th:text="'(Package #' + ${a.packageId} + ')'">(Package #1)</small>
+                            </div>
+                            <div th:if="${a.bookingId != null}">
+                                <span class="badge bg-secondary" th:text="'Booking #' + ${a.bookingId}">Booking #1</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:if="${#lists.isEmpty(assignments)}" class="text-center py-4 text-muted">
+            <p class="mb-0">No resource reservations or assignments found for the selected date window.</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: layout(~{::title}, ~{::content})}">
+<head>
+    <title>Global System Settings - Island Trails Lanka</title>
+</head>
+<body>
+<div th:fragment="content">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1">Global System Configuration</h2>
+        <p class="text-muted small">Manage profit margins, system thresholds, and operational parameters</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-4 p-4 bg-white">
+                <h5 class="fw-bold mb-3"><i class="bi bi-gear-wide-connected text-primary me-2"></i> Active Configuration Keys</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Setting Key</th>
+                                <th>Current Value</th>
+                                <th>Description</th>
+                                <th>Last Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="cfg : ${configs}">
+                                <td class="fw-bold font-monospace" th:text="${cfg.key}">PROFIT_MARGIN_PERCENTAGE</td>
+                                <td><span class="badge bg-primary fs-6" th:text="${cfg.value}">15.00</span></td>
+                                <td class="small text-muted" th:text="${cfg.description}">Description</td>
+                                <td class="small text-muted" th:text="${#temporals.format(cfg.updatedAt, 'yyyy-MM-dd HH:mm')}">Date</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 rounded-4 p-4 bg-white">
+                <h5 class="fw-bold mb-3"><i class="bi bi-pencil-square text-warning me-2"></i> Update Setting</h5>
+                <form th:action="@{/admin/settings}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold">Configuration Key</label>
+                        <input type="text" name="key" class="form-control" value="PROFIT_MARGIN_PERCENTAGE" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold">New Value</label>
+                        <input type="text" name="value" class="form-control" placeholder="e.g. 15.00" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold">Description</label>
+                        <textarea name="description" class="form-control" rows="2" placeholder="Setting explanation..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning fw-bold w-100">Save Configuration</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

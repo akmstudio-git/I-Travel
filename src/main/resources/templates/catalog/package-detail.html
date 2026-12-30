@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout/base :: layout(~{::title}, ~{::content})}">
+<head>
+    <title th:text="${pkg.name} + ' - Island Trails Lanka'">Tour Package Details</title>
+</head>
+<body>
+<div th:fragment="content">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/}" class="text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a th:href="@{/catalog/search}" class="text-decoration-none">Tour Packages</a></li>
+            <li class="breadcrumb-item active" th:text="${pkg.name}">Tour Name</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <!-- Package Details -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-4 overflow-hidden bg-white mb-4">
+                <div class="bg-light text-center py-5" style="background: linear-gradient(135deg, #0f766e33, #d9770633); min-height: 250px;">
+                    <i class="bi bi-image text-muted display-1"></i>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold" th:text="${pkg.destination}">Destination</span>
+                        <span class="badge bg-dark px-3 py-2 rounded-pill"><i class="bi bi-clock me-1"></i> <span th:text="${pkg.durationDays}">4</span> Days</span>
+                    </div>
+
+                    <h2 class="fw-bold mb-3" th:text="${pkg.name}">Package Name</h2>
+
+                    <div class="d-flex align-items-center gap-3 mb-4 text-muted small">
+                        <span class="text-warning fw-bold fs-5">
+                            ★ <span th:text="${avgRating}">4.8</span>
+                        </span>
+                        <span th:text="'(' + ${reviewCount} + ' customer reviews)'">(0 reviews)</span>
+                    </div>
+
+                    <h5 class="fw-bold mb-2">Tour Overview</h5>
+                    <p class="text-muted" style="white-space: pre-line;" th:text="${pkg.description}">Full description...</p>
+                </div>
+            </div>
+
+            <!-- Customer Reviews Section -->
+            <div class="card shadow-sm border-0 rounded-4 p-4 bg-white">
+                <h4 class="fw-bold mb-4"><i class="bi bi-chat-quote-fill text-warning me-2"></i> Customer Reviews (<span th:text="${reviewCount}">0</span>)</h4>
+
+                <div th:if="${not #lists.isEmpty(reviews)}" class="d-flex flex-column gap-3">
+                    <div th:each="r : ${reviews}" class="p-3 bg-light rounded-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold text-dark" th:text="${r.customerName}">Customer Name</span>
+                            <span class="text-warning fw-bold" th:text="'★ ' + ${r.rating} + '/5'">★ 5/5</span>
+                        </div>
+                        <p class="text-muted mb-2 small" th:text="${r.comment}">Review comment text...</p>
+                        <div class="text-muted small" th:text="${#temporals.format(r.createdAt, 'yyyy-MM-dd')}">2026-08-29</div>
+
+                        <!-- Staff Response if any -->
+                        <div th:if="${r.staffResponse != null}" class="mt-2 p-2 bg-white rounded border-start border-primary border-3 small">
+                            <span class="fw-bold text-primary"><i class="bi bi-reply-fill"></i> Island Trails Team:</span>
+                            <span class="text-muted" th:text="${r.staffResponse}">Staff response...</span>
+                        </div>
+
+                        <!-- Tour Ops Manager Response Form -->
+                        <div sec:authorize="hasRole('TOUR_OPS_MANAGER')" th:if="${r.staffResponse == null}" class="mt-2">
+                            <form th:action="@{/staff/tour-ops/review/{id}/respond(id=${r.id})}" method="post" class="d-flex gap-2">
+                                <input type="hidden" name="packageId" th:value="${pkg.id}">
+                                <input type="text" name="staffResponse" class="form-control form-control-sm" placeholder="Reply to this review..." required>
+                                <button type="submit" class="btn btn-outline-primary btn-sm">Respond</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:if="${#lists.isEmpty(reviews)}" class="text-center py-4 text-muted">
+                    <p class="mb-0">No reviews yet for this tour. Be the first to book and share your experience!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Sidebar -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 rounded-4 p-4 bg-white sticky-top" style="top: 90px;">
+                <span class="text-muted small fw-bold text-uppercase">Price per Traveler</span>
+                <h3 class="fw-bold text-primary mb-3" th:text="'LKR ' + ${#numbers.formatDecimal(pkg.basePrice, 0, 'COMMA', 2, 'POINT')}">LKR 75,000</h3>
+
+                <ul class="list-unstyled small text-muted mb-4 d-flex flex-column gap-2">
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i> Private Air-Conditioned Transport</li>
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i> Dedicated Local Chauffeur Guide</li>
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i> Star Hotel Accommodations</li>
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i> All Sightseeing Entrance Fees Included</li>
+                </ul>
+
+                <a th:href="@{/customer/booking/new(packageId=${pkg.id})}" class="btn btn-warning btn-lg w-100 fw-bold mb-2">
+                    <i class="bi bi-calendar-check me-2"></i> Book This Tour
+                </a>
+                <a th:href="@{/customer/trip-request/new}" class="btn btn-outline-secondary btn-sm w-100">
+                    Customize This Itinerary
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
